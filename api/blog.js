@@ -46,7 +46,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,6vw,52px);line-he
 .share .native{background:#0a0a0a;color:#fff}
 .btn{display:inline-block;background:#0a0a0a;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;padding:15px 24px;border:2px solid #0a0a0a;margin:10px 10px 0 0}
 .cta{background:#0a0a0a;color:#fff;border-radius:14px;padding:34px 28px;margin:40px 0 50px}.cta h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;margin:0 0 8px}
-.cta p{color:#cfcdc6;margin:0 0 10px}.cta .btn{background:#fff;color:#0a0a0a;border-color:#fff}
+.cta p{color:#cfcdc6;margin:0 0 10px}.cta p a{color:#fff;text-decoration:underline}.cta .btn{background:#fff;color:#0a0a0a;border-color:#fff}
 .more h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:20px;margin:0 0 16px}.back{font-weight:600;display:inline-block;margin:0 0 50px}
 footer{border-top:1px solid #d8d6cf;padding:24px 0;color:#6b6a64;font-size:14px}
 #lb{position:fixed;inset:0;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;z-index:50}
@@ -148,7 +148,7 @@ function listPage(posts) {
   const url = `${SITE}/blog`;
   const desc = 'Stories from events, shoots and projects by Dream Big Media, a photographer and videographer in Nottingham.';
   return head({
-    title: 'Blog | Dream Big Media', description: desc, url, type: 'website',
+    title: 'Photography & Video Blog, Nottingham | Dream Big Media', description: desc, url, type: 'website',
     jsonLd: { '@context': 'https://schema.org', '@type': 'Blog', name: 'Dream Big Media blog', url, description: desc,
       blogPost: posts.slice(0, 20).map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.published_at })) },
   }) + `
@@ -176,7 +176,7 @@ function postPage(p, others) {
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: desc, url,
       image: [shareImg, ...images.map(i => F.safeImg(i.url))].filter(Boolean).slice(0, 10),
       datePublished: p.published_at, dateModified: p.updated_at,
-      author: { '@type': 'Organization', name: 'Dream Big Media', url: SITE },
+      author: { '@type': 'Person', name: 'Samuel Agbemadji', url: SITE, worksFor: { '@type': 'Organization', name: 'Dream Big Media', url: SITE } },
       publisher: { '@type': 'Organization', name: 'Dream Big Media', logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } },
       mainEntityOfPage: url },
   }) + `
@@ -191,7 +191,7 @@ ${body.html}
 ${F.restGrid(body.rest.filter(r => r.img.url !== cover), p.title)}
 </article>
 ${shareBar(url, p.title, shareImg)}
-<div class="cta"><h2>Want something like this?</h2><p>I photograph and film events, parties, launches and more. Tell me your date and I'll send a quote.</p><a class="btn" href="/?enquire=Event">Get a quote</a></div>
+<div class="cta"><h2>Want something like this?</h2><p>I'm Samuel, a photographer and videographer in Nottingham. I shoot <a href="/events/">events</a>, <a href="/portraits-fashion/">portraits and fashion</a>, <a href="/brand-content/">brand content</a> and <a href="/fitness-videos/">fitness YouTube videos</a>. Tell me what you've got in mind and I'll send a quote.</p><a class="btn" href="/?enquire=Event">Get a quote</a></div>
 ${others.length ? `<section class="more"><h2>More from the blog</h2><div class="posts">${others.map(card).join('')}</div></section>` : ''}
 <a class="back" href="/blog">← All posts</a>
 </main>
