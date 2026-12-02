@@ -39,7 +39,7 @@
   function figure(img, n, title) {
     var url = safeImg(img && img.url);
     if (!url) return '';
-    var alt = (img.caption || title || 'Photo ' + n);
+    var alt = img.caption || (title ? title + ', photo ' + n : 'Photo ' + n);
     return '<figure class="bp-photo"><a href="' + url + '" class="bp-zoom" data-n="' + n + '">' +
       '<img src="' + url + '" alt="' + esc(alt) + '" loading="lazy"' +
       (img.w && img.h ? ' width="' + (+img.w) + '" height="' + (+img.h) + '"' : '') + '></a>' +
