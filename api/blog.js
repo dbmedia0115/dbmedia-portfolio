@@ -191,7 +191,7 @@ ${body.html}
 ${F.restGrid(body.rest.filter(r => r.img.url !== cover), p.title)}
 </article>
 ${shareBar(url, p.title, shareImg)}
-<div class="cta"><h2>Want something like this?</h2><p>I'm Samuel, a photographer and videographer in Nottingham. I shoot <a href="/events/">events</a>, <a href="/portraits-fashion/">portraits and fashion</a>, <a href="/brand-content/">brand content</a> and <a href="/fitness-videos/">fitness YouTube videos</a>. Tell me what you've got in mind and I'll send a quote.</p><a class="btn" href="/?enquire=Event">Get a quote</a></div>
+<div class="cta"><h2>Want something like this?</h2><p>I'm Samuel, a photographer and videographer in Nottingham. I shoot <a href="/events/">events</a>, <a href="/portraits-fashion/">portraits and fashion</a>, <a href="/brand-content/">brand content</a> and <a href="/youtube-videos/">YouTube videos</a>. Tell me what you've got in mind and I'll send a quote.</p><a class="btn" href="/?enquire=Event">Get a quote</a></div>
 ${others.length ? `<section class="more"><h2>More from the blog</h2><div class="posts">${others.map(card).join('')}</div></section>` : ''}
 <a class="back" href="/blog">← All posts</a>
 </main>
