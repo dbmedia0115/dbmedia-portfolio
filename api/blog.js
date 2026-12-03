@@ -33,12 +33,12 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,6vw,52px);line-he
 .pc .tx{padding:18px 20px 22px}.pc .meta{font-size:12px;color:#8c1d18;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .pc h2{font-size:20px;line-height:1.25;margin:6px 0 8px}.pc p{margin:0;color:#4a4943;font-size:15px}
 .empty{background:#fff;border:1px dashed #b9b6ad;border-radius:14px;padding:40px;text-align:center;color:#6b6a64;margin-bottom:56px}
-.meta-line{color:#6b6a64;font-size:15px;margin:0 0 22px}.cover{margin:0 0 30px;border-radius:14px;overflow:hidden}.cover img{width:100%}
+.meta-line{color:#6b6a64;font-size:15px;margin:0 0 22px}.cover{margin:0 0 28px;border-radius:12px;overflow:hidden}.cover img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 35%}
 .post{font-size:18px}.post p{margin:0 0 1.1em}.post h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:22px;margin:1.6em 0 .5em;line-height:1.2}
 .post ul{padding-left:1.2em;margin:0 0 1.1em}.post a{color:#8c1d18}
-.bp-photo{margin:26px 0}.bp-photo img{width:100%;height:auto;border-radius:10px;cursor:zoom-in}.bp-photo figcaption{font-size:14px;color:#6b6a64;margin-top:6px}
-.bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:30px 0}.bp-grid .bp-photo{margin:0}
-.bp-grid .bp-photo img{aspect-ratio:1;object-fit:cover}
+.bp-photo{margin:30px 0}.bp-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center 30%;border-radius:12px;cursor:zoom-in}.bp-photo figcaption{font-size:13px;color:#6b6a64;margin-top:8px;text-align:center;font-style:italic}
+.bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:28px 0}.bp-grid .bp-photo{margin:0}
+.bp-grid .bp-photo img{aspect-ratio:1}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0;padding:16px 0;border-top:1px solid #d8d6cf;border-bottom:1px solid #d8d6cf}
 .share b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
 .share a,.share button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #0a0a0a;background:#fff;border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;text-decoration:none;cursor:pointer;color:#0a0a0a}
