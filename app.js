@@ -1532,7 +1532,7 @@
     });
   });
 
-  var PKG_TYPES = { 'monthly': 'Monthly content', 'portraits': 'Portrait / fashion shoot', 'event': 'Event', 'content': 'Content day (photo + video)', 'youtube': 'Fitness YouTube video' };
+  var PKG_TYPES = { 'monthly': 'Monthly content', 'portraits': 'Portrait / fashion shoot', 'event': 'Event', 'content': 'Content day (photo + video)', 'youtube': 'YouTube video' };
   el('dbmPricesSection').addEventListener('click', function (e) {
     if (this.classList.contains('editing')) return;
     var card = e.target.closest('.dbm-pkg-card');
