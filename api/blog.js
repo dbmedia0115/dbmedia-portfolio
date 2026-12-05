@@ -22,7 +22,7 @@ const enc = encodeURIComponent;
 const CSS = `*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0a0a0a;background:#f4f3ee;line-height:1.65}
 a{color:inherit}img{max-width:100%;display:block}.wrap{max-width:880px;margin:0 auto;padding:0 22px}.narrow{max-width:720px}
 header{border-bottom:2px solid #0a0a0a;background:#f4f3ee}header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1100px}
-.logo{font-family:'Archivo Black',sans-serif;text-decoration:none;font-size:20px;letter-spacing:.02em}
+.logo{font-family:'Archivo Black',sans-serif;text-decoration:none;font-size:20px;letter-spacing:.02em}.logo img{display:block;height:92px;width:auto}header .wrap,header .in-wrap{height:auto!important;min-height:68px;padding-top:6px;padding-bottom:6px}@media(max-width:600px){.logo img{height:70px}}
 .nav a{text-decoration:none;font-weight:600;font-size:14px;margin-left:18px}.nav a.on{color:#8c1d18}
 .kicker{color:#8c1d18;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:48px 0 8px}
 h1{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 16px;text-transform:uppercase}
@@ -84,7 +84,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <style>${CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">DREAM BIG MEDIA</a><nav class="nav"><a href="/">Work</a><a class="on" href="/blog">Blog</a><a href="/?enquire=Event">Contact</a></nav></div></header>`;
+<header><div class="wrap"><a class="logo" href="/" aria-label="Dream Big Media home"><img src="/assets/logo/dream-big-media-logo.svg" alt="Dream Big Media" width="87" height="92"></a><nav class="nav"><a href="/">Work</a><a class="on" href="/blog">Blog</a><a href="/?enquire=Event">Contact</a></nav></div></header>`;
 }
 
 const FOOT = `<footer><div class="wrap">Dream Big Media — Nottingham, UK · <a href="/">dreambigmedia.co.uk</a> · <a href="/blog">Blog</a></div></footer>`;
