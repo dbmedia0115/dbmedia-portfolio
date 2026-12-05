@@ -180,10 +180,12 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
   var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1));sx=null;});
-  fetch(U+'/rest/v1/shoots?select=id,display_order&category=eq.weddings&order=display_order',{headers:H}).then(function(r){return r.json()}).then(function(sh){
+  fetch(U+'/rest/v1/shoots?select=id,display_order,cover_photo_id&category=eq.weddings&order=display_order',{headers:H}).then(function(r){return r.json()}).then(function(sh){
     if(!sh.length)throw 0;
-    return fetch(U+'/rest/v1/photos?select=storage_path,shoot_id,display_order&shoot_id=in.('+sh.map(function(s){return s.id}).join(',')+')&order=display_order',{headers:H}).then(function(r){return r.json()}).then(function(ph){
+    return fetch(U+'/rest/v1/photos?select=id,storage_path,shoot_id,display_order&shoot_id=in.('+sh.map(function(s){return s.id}).join(',')+')&order=display_order',{headers:H}).then(function(r){return r.json()}).then(function(ph){
       var rank={};sh.forEach(function(s,i){rank[s.id]=i});
+      var cid=sh[0].cover_photo_id,cv=ph.filter(function(p){return p.id===cid})[0];
+      if(cv&&cv.id!=='faa3fc33-520d-4dd8-835a-ec0fc463770d'&&!/\.(mp4|mov|webm)$/i.test(cv.storage_path)){var hi=document.querySelector('.hero img'),nim=new Image();nim.onload=function(){if(hi&&hi.src!==nim.src){hi.style.transition='opacity .6s ease';hi.style.opacity='0';setTimeout(function(){hi.src=nim.src;hi.style.opacity='1';},350);}};nim.src=P+cv.storage_path;}
       ph.sort(function(a,b){return (rank[a.shoot_id]-rank[b.shoot_id])||(a.display_order-b.display_order)});
       return ph.filter(function(p){return !/\.(mp4|mov|webm)$/i.test(p.storage_path)}).map(function(p){return p.storage_path});
     });
