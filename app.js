@@ -168,7 +168,7 @@
 
     function renderCounts() {
       var counts = { all: state.shoots.length, events: 0, portraits: 0, fashion: 0, studio: 0, weddings: 0 };
-      state.shoots.forEach(function (s) { if (counts[s.category] !== undefined) counts[s.category]++; });
+      state.shoots.forEach(function (s) { if (counts[s.category] !== undefined) counts[s.category] += (s.category === 'weddings' && cfg.mediaType !== 'video') ? s.items.length : 1; });
       Object.keys(counts).forEach(function (key) {
         var node = el(cfg.els.countPrefix + key);
         if (node) node.textContent = counts[key];
@@ -192,6 +192,26 @@
       var filtered = state.currentFilter === 'all' ? state.shoots : state.shoots.filter(function (s) { return s.category === state.currentFilter; });
       gallery.innerHTML = '';
       el(cfg.els.empty).style.display = (filtered.length === 0 && state.shoots.length > 0) ? 'block' : 'none';
+
+      // Weddings & engagements: show every photo as its own tile, mixed together,
+      // so visitors can scroll the whole set (like the old Cudjoe's wedding page).
+      if (state.currentFilter === 'weddings' && cfg.mediaType !== 'video' && !state.organizeMode) {
+        var allSet = { name: 'Weddings & engagements', category: 'weddings', items: [] };
+        filtered.forEach(function (s) { allSet.items = allSet.items.concat(s.items); });
+        allSet.items.forEach(function (item, i) {
+          var tile = document.createElement('div');
+          tile.className = 'dbm-card';
+          tile.innerHTML = mediaTag(item);
+          var m = tile.querySelector('.dbm-media');
+          m.setAttribute('alt', 'Wedding and engagement photography in Nottingham by Dream Big Media');
+          var done = function () { m.classList.add('loaded'); tile.classList.add('loaded'); };
+          if (m.complete && m.naturalWidth) done(); else { m.addEventListener('load', done); m.addEventListener('error', done); }
+          if (window.dbmReveal) { tile.classList.add('dbm-reveal'); tile.style.transitionDelay = (i % 6) * 60 + 'ms'; window.dbmReveal(tile); }
+          m.addEventListener('click', function () { openLightbox(allSet, item, cfg.mediaType); });
+          gallery.appendChild(tile);
+        });
+        return;
+      }
 
       filtered.forEach(function (shoot, idx) {
         var cover = shoot.cover;
