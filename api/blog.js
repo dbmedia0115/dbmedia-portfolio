@@ -172,7 +172,7 @@ function postPage(p, others) {
   const body = F.renderBody(p.body, images, p.title);
   const meta = [p.event_date ? F.fmtDate(p.event_date) : '', p.location].filter(Boolean).join(' · ');
   return head({
-    title: `${p.title} | Dream Big Media`, description: desc, url, image: shareImg, type: 'article',
+    title: (p.title.length > 42 ? p.title : `${p.title} | Dream Big Media`), description: desc, url, image: shareImg, type: 'article',
     jsonLd: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: desc, url,
       image: [shareImg, ...images.map(i => F.safeImg(i.url))].filter(Boolean).slice(0, 10),
       datePublished: p.published_at, dateModified: p.updated_at,
