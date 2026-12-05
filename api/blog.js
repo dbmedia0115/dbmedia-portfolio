@@ -87,7 +87,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <header><div class="wrap"><a class="logo" href="/" aria-label="Dream Big Media home"><img src="/assets/logo/dream-big-media-logo.svg" alt="Dream Big Media" width="87" height="92"></a><nav class="nav"><a href="/">Work</a><a class="on" href="/blog">Blog</a><a href="/?enquire=Event">Contact</a></nav></div></header>`;
 }
 
-const FOOT = `<footer><div class="wrap">Dream Big Media — Nottingham, UK · <a href="/">dreambigmedia.co.uk</a> · <a href="/blog">Blog</a></div></footer>`;
+const FOOT = `<footer><div class="wrap">Dream Big Media · Nottingham, UK · <a href="/">dreambigmedia.co.uk</a> · <a href="/blog">Blog</a></div></footer>`;
 
 function card(p) {
   const img = F.safeImg(p.cover_url) || F.safeImg((p.images || [])[0] && p.images[0].url);
