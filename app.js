@@ -428,7 +428,9 @@
       var coverStatus = el(cfg.els.coverStatus);
 
       nameInput.value = shoot.name || '';
-      if (coverStatus) coverStatus.textContent = '';
+      if (coverStatus) coverStatus.textContent = shoot.category === 'weddings' && cfg.mediaType !== 'video'
+        ? 'Weddings: tap a photo to make it the big photo at the top of the wedding page. The first 9 photos show on the homepage, so use \u21E4 to move a photo to the start.'
+        : '';
 
       // name save handler
       if (nameSaveHandler) nameSaveBtn.removeEventListener('click', nameSaveHandler);
@@ -507,6 +509,7 @@
         pick.innerHTML =
           mediaTag(item) +
           '<div class="dbm-pick-actions">' +
+            '<button class="dbm-pick-first" title="Move to the start" ' + (itemIdx === 0 ? 'disabled' : '') + '>&#8676;</button>' +
             '<button class="dbm-pick-up" title="Move earlier" ' + (itemIdx === 0 ? 'disabled' : '') + '>&#8593;</button>' +
             '<button class="dbm-pick-down" title="Move later" ' + (itemIdx === shoot.items.length - 1 ? 'disabled' : '') + '>&#8595;</button>' +
             '<button class="dbm-cover-delete" title="Delete">&times;</button>' +
@@ -519,6 +522,18 @@
           renderGallery();
           var patch = {}; patch[cfg.coverFk] = item.id;
           await supabase.from(cfg.shootTable).update(patch).eq('id', shoot.id);
+        });
+
+        pick.querySelector('.dbm-pick-first').addEventListener('click', async function (e) {
+          e.stopPropagation();
+          if (itemIdx === 0) return;
+          var minOrder = shoot.items.reduce(function (m, it) { return Math.min(m, it.display_order || 0); }, 0);
+          item.display_order = minOrder - 1;
+          shoot.items.splice(itemIdx, 1); shoot.items.unshift(item);
+          await supabase.from(cfg.itemTable).update({ display_order: item.display_order }).eq('id', item.id);
+          state.wedSig = null;
+          renderGallery();
+          openCoverPicker(shoot);
         });
 
         pick.querySelector('.dbm-pick-up').addEventListener('click', async function (e) {
