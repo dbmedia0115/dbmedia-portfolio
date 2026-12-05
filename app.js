@@ -167,7 +167,7 @@
     }
 
     function renderCounts() {
-      var counts = { all: state.shoots.length, events: 0, portraits: 0, fashion: 0, studio: 0, weddings: 0 };
+      var counts = { all: state.shoots.filter(function (s) { return s.category !== 'weddings'; }).length, events: 0, portraits: 0, fashion: 0, studio: 0, weddings: 0 };
       state.shoots.forEach(function (s) { if (counts[s.category] !== undefined) counts[s.category] += (s.category === 'weddings' && cfg.mediaType !== 'video') ? s.items.length : 1; });
       Object.keys(counts).forEach(function (key) {
         var node = el(cfg.els.countPrefix + key);
@@ -187,9 +187,45 @@
       return '<img class="dbm-media" src="' + (item.small || item.url) + '" data-full="' + item.url + '" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" alt="Dream Big Media — ' + cfg.sectionName + ' photography in Nottingham" loading="lazy" decoding="async" ' + (extraAttrs || '') + '>';
     }
 
+    // Weddings & engagements live in their own band under the main gallery
+    function renderWedBand() {
+      var band = el('dbmWedBand'), wall = el('dbmWedWall');
+      if (!band || !wall) return;
+      var set = { name: 'Weddings & engagements', category: 'weddings', items: [] };
+      state.shoots.forEach(function (s) { if (s.category === 'weddings') set.items = set.items.concat(s.items); });
+      if (!set.items.length) { band.style.display = 'none'; return; }
+      band.style.display = '';
+      var sig = set.items.length + ':' + set.items.slice(0, 9).map(function (it) { return it.id || it.url; }).join(',');
+      if (state.wedSig === sig) return;
+      state.wedSig = sig;
+      var cta = band.querySelector('.dbm-wed-cta');
+      if (cta) cta.innerHTML = 'See all ' + set.items.length + ' wedding photos &rarr;';
+      wall.innerHTML = '';
+      set.items.slice(0, 9).forEach(function (item, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dbm-reveal';
+        b.setAttribute('aria-label', 'Open wedding photo ' + (i + 1));
+        b.style.transitionDelay = (i % 3) * 90 + 'ms';
+        var img = document.createElement('img');
+        img.alt = 'Wedding and engagement photography in Nottingham by Dream Big Media';
+        img.loading = 'lazy'; img.decoding = 'async';
+        var done = function () { img.classList.add('loaded'); };
+        img.addEventListener('load', done);
+        img.addEventListener('error', function () { if (item.url && img.src !== item.url) img.src = item.url; else done(); });
+        img.src = item.small || item.url;
+        if (img.complete && img.naturalWidth) done();
+        b.appendChild(img);
+        b.addEventListener('click', function () { dbmTrack('wedding_band_open', { index: i + 1 }); openLightbox(set, item, cfg.mediaType); });
+        wall.appendChild(b);
+        if (window.dbmReveal) window.dbmReveal(b); else b.classList.add('in');
+      });
+    }
+
     function renderGallery() {
       var gallery = el(cfg.els.gallery);
-      var filtered = state.currentFilter === 'all' ? state.shoots : state.shoots.filter(function (s) { return s.category === state.currentFilter; });
+      if (cfg.mediaType !== 'video') renderWedBand();
+      var filtered = state.currentFilter === 'all' ? state.shoots.filter(function (s) { return state.organizeMode || s.category !== 'weddings'; }) : state.shoots.filter(function (s) { return s.category === state.currentFilter; });
       gallery.innerHTML = '';
       el(cfg.els.empty).style.display = (filtered.length === 0 && state.shoots.length > 0) ? 'block' : 'none';
 
@@ -603,7 +639,13 @@
         btn.classList.add('active');
         state.currentFilter = btn.getAttribute(cfg.els.filterAttr);
         dbmTrack('gallery_filter', { filter: state.currentFilter, media_type: cfg.mediaType });
-        renderGallery();
+        var gal = el(cfg.els.gallery);
+        if (gal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          gal.classList.add('dbm-switching');
+          setTimeout(function () { renderGallery(); gal.classList.remove('dbm-switching'); }, 220);
+        } else {
+          renderGallery();
+        }
       });
     });
 

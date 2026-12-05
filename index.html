@@ -959,6 +959,26 @@
   #dbmLightboxImg { transition: opacity .3s ease, transform .3s ease; }
   #dbmLightboxImg.swap { opacity: 0; transform: scale(.985); }
 
+  /* Weddings band (kept apart from the main gallery) */
+  .dbm-wed { background: #ebe7dc; padding: 72px 24px 80px; border-top: 1px solid #dcd8cc; }
+  .dbm-wed-head { max-width: 1180px; margin: 0 auto 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .dbm-wed-head .dbm-section-title { margin-bottom: 0; }
+  .dbm-wed-sub { max-width: 560px; color: #4a473f; margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+  .dbm-wed-cta { text-decoration: none; white-space: nowrap; }
+  .dbm-wed-wall { max-width: 1180px; margin: 0 auto; column-count: 3; column-gap: 12px; }
+  .dbm-wed-wall button { display: block; width: 100%; padding: 0; margin: 0 0 12px; border: 0; background: #dcd8cc; border-radius: 10px; overflow: hidden; cursor: zoom-in; break-inside: avoid; position: relative; }
+  .dbm-wed-wall img { display: block; width: 100%; height: auto; opacity: 0; transform: scale(1.08); filter: blur(8px); transition: opacity .9s ease, transform 1.4s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+  .dbm-wed-wall button.in img.loaded { opacity: 1; transform: scale(1); filter: none; }
+  .dbm-wed-wall button.in:hover img.loaded { transform: scale(1.045); transition-duration: .9s, .7s, .9s; }
+  .dbm-wed-wall button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.28)); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+  .dbm-wed-wall button:hover::after { opacity: 1; }
+  .dbm-wed-wall button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 900px) { .dbm-wed { padding: 56px 16px 64px; } .dbm-wed-wall { column-count: 2; column-gap: 8px; } .dbm-wed-wall button { margin-bottom: 8px; } }
+
+  /* Smoother filter switching */
+  .dbm-gallery { transition: opacity .28s ease, transform .28s ease; }
+  .dbm-gallery.dbm-switching { opacity: 0; transform: translateY(10px); }
+
   /* Section intro labels */
   .dbm-kicker { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
   .dbm-work-title { padding: 8px 24px 20px; font-size: clamp(26px, 3.6vw, 40px); }
@@ -1066,6 +1086,7 @@
     <nav class="dbm-nav">
       <button data-section="work" data-nav-key="nav_label_work" class="active">Work</button>
       <button data-section="videos" data-nav-key="nav_label_videos">Videos</button>
+      <a class="dbm-nav-link" href="/weddings/">Weddings</a>
       <button data-section="reviews" data-nav-key="nav_label_reviews">Reviews</button>
       <button data-section="faq" data-nav-key="nav_label_faq">FAQ</button>
       <button data-section="prices" data-nav-key="nav_label_prices">Prices</button>
@@ -1135,7 +1156,6 @@
       <button class="dbm-filter" data-filter="portraits">Portraits <span class="dbm-filter-count" id="cnt-portraits"></span></button>
       <button class="dbm-filter" data-filter="fashion">Fashion <span class="dbm-filter-count" id="cnt-fashion"></span></button>
       <button class="dbm-filter" data-filter="studio">Studio <span class="dbm-filter-count" id="cnt-studio"></span></button>
-      <button class="dbm-filter" data-filter="weddings">Weddings &amp; engagements <span class="dbm-filter-count" id="cnt-weddings"></span></button>
       <button class="dbm-upload-btn" id="dbmUploadBtn" style="display:none;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add photo
@@ -1148,6 +1168,18 @@
     <div class="dbm-gallery" id="dbmGallery"></div>
     <div class="dbm-skeleton" id="dbmLoading" aria-label="Loading the gallery"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     <div class="dbm-empty" id="dbmEmpty" style="display:none;">No images in this category yet.</div>
+
+    <section class="dbm-wed" id="dbmWedBand" aria-labelledby="dbmWedTitle" style="display:none;">
+      <div class="dbm-wed-head">
+        <div>
+          <div class="dbm-kicker dbm-reveal">Weddings &amp; engagements</div>
+          <h2 class="dbm-section-title dbm-display dbm-reveal" id="dbmWedTitle">Your day, photographed and filmed properly</h2>
+          <p class="dbm-wed-sub dbm-reveal">Weddings and engagement shoots across Nottingham and the East Midlands. Photography from &pound;800, video from &pound;900.</p>
+        </div>
+        <a class="dbm-btn dbm-wed-cta dbm-reveal" href="/weddings/">See all wedding photos &rarr;</a>
+      </div>
+      <div class="dbm-wed-wall" id="dbmWedWall"></div>
+    </section>
   </div>
 
   <div id="dbmVideosSection" style="display:none;">
@@ -1157,7 +1189,6 @@
       <button class="dbm-filter" data-vfilter="portraits">Portraits <span class="dbm-filter-count" id="vcnt-portraits"></span></button>
       <button class="dbm-filter" data-vfilter="fashion">Fashion <span class="dbm-filter-count" id="vcnt-fashion"></span></button>
       <button class="dbm-filter" data-vfilter="studio">Studio <span class="dbm-filter-count" id="vcnt-studio"></span></button>
-      <button class="dbm-filter" data-vfilter="weddings">Weddings &amp; engagements <span class="dbm-filter-count" id="vcnt-weddings"></span></button>
       <button class="dbm-upload-btn" id="dbmUploadVideoBtn" style="display:none;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add video
@@ -1694,7 +1725,7 @@ Most of my time goes into the edit. Colour, pacing, the small details. That's wh
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.min.js" integrity="sha384-rONULF7BcIpU+mBrW9/e9DhAVbCUwcewd5ivsb4/z3qqi1anKKkZ+KZpFRHHM3pG" crossorigin="anonymous"></script>
   <script src="config.js"></script>
-  <script src="app.js?v=20261205b"></script>
+  <script src="app.js?v=20261205c"></script>
   <script id="dbmMoveReviews">
   // One Trustindex widget per page: move it into whichever reviews box is currently visible
   setInterval(function () {
