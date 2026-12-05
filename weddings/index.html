@@ -95,8 +95,8 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,6vw,52px);line-he
     paths.forEach(function(p,i){
       var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open wedding photo '+(i+1));
       var im=new Image();im.loading=i<6?'eager':'lazy';im.decoding='async';im.alt=alts[i%alts.length];im.src=sm(p);
-      im.onload=function(){im.classList.add('in')};im.onerror=function(){b.remove()};
-      b.appendChild(im);b.onclick=function(){open(i)};b.style.transitionDelay=(i%3)*90+'ms';wall.appendChild(b);if(io)io.observe(b);else b.classList.add('sh');
+      im.onload=function(){im.classList.add('in');if(io)io.observe(b);else b.classList.add('sh');};im.onerror=function(){b.remove()};
+      b.appendChild(im);b.onclick=function(){open(i)};b.style.transitionDelay=(i%3)*90+'ms';wall.appendChild(b);
     });
   }).catch(function(){note.innerHTML='The gallery didn\'t load. <a href="/?enquire=Wedding">Message me</a> and I\'ll send you examples.';});
 })();
