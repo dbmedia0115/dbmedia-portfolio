@@ -77,6 +77,26 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,46px);line-
 .other{padding:28px 0;text-align:center;font-size:14px;color:#555}.other a{color:var(--g);font-weight:600;margin:0 10px}
 footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align:center}footer a{color:#e6ebe8}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.sh{opacity:1;transform:none}
+.film{max-width:980px;margin:0 auto}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#1f2926;border:0;padding:0;cursor:pointer;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.yt:hover img{transform:scale(1.03)}
+.yt .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(194,162,122,.95);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.yt:hover .pl{transform:scale(1.08)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.enq{background:var(--gd);color:#fff}
+.enq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.enq h2{color:#fff;font-weight:300;margin:0 0 16px}.enq .side p{color:#d9e0dc;margin:0 0 14px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfd6d2;margin:0 0 6px}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.06);border:1px solid #4c665d;padding:13px 14px;border-radius:0;transition:border-color .25s,background .25s}
+.form select option{color:#222}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--tan);background:rgba(255,255,255,.1)}
+.form .btn{margin:6px 0 0;cursor:pointer;font-family:inherit}
+.fstat{min-height:22px;color:#ecd9bb;font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:900px){.enq-grid{grid-template-columns:1fr;gap:32px}.form{grid-template-columns:1fr}}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes lbIn{from{opacity:0}to{opacity:1}}
@@ -89,17 +109,17 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
 @media(max-width:560px){header .in-wrap{padding:0 16px}.nav a{margin-left:14px;font-size:11px;letter-spacing:.1em}.logo{font-size:15px;letter-spacing:.05em}.steps{grid-template-columns:1fr}.hero{height:78vh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.wall button,.wall img{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a wedding photographer cost in Nottingham?", "acceptedAnswer": {"@type": "Answer", "text": "Wedding photography starts from \u00a3800 for up to 8 hours. Wedding videography starts from \u00a3900, and photo and video together start from \u00a31,500. Every package can be tailored to your day."}}, {"@type": "Question", "name": "Do you do wedding photos and video together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The photo + video package covers the whole day with two shooters, so you get a full gallery and a highlight film without booking two suppliers."}}, {"@type": "Question", "name": "When will we get our wedding photos?", "acceptedAnswer": {"@type": "Answer", "text": "You get a sneak peek within a week. The full gallery and film follow after that, and I'll confirm the exact timing when we book your date."}}, {"@type": "Question", "name": "Do you cover weddings outside Nottingham?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I cover weddings across Nottinghamshire, Derby, Leicester and the East Midlands, and travel further for the right couple. Travel is agreed with you up front."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a wedding photographer cost in Nottingham?", "acceptedAnswer": {"@type": "Answer", "text": "Wedding photography starts from \u00a3800 for up to 8 hours. Wedding videography starts from \u00a3900, and photo and video together start from \u00a31,500. Every package can be tailored to your day."}}, {"@type": "Question", "name": "Do you do wedding photos and video together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The photo + video package covers the whole day with two shooters, so you get a full gallery and a highlight film without booking two suppliers."}}, {"@type": "Question", "name": "When will we get our wedding photos?", "acceptedAnswer": {"@type": "Answer", "text": "You get a sneak peek within a week. The full gallery and film follow after that, and I'll confirm the exact timing when we book your date."}}, {"@type": "Question", "name": "Do you cover weddings outside Nottingham?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I cover weddings across Nottinghamshire, Derby, Leicester and the East Midlands, and travel further for the right couple. Travel is agreed with you up front."}}, {"@type": "Question", "name": "When should we book you?", "acceptedAnswer": {"@type": "Answer", "text": "As early as you can. Weekend dates in spring and summer go quickly, so get in touch as soon as you have your date and venue."}}, {"@type": "Question", "name": "Do you mind if family and friends take photos?", "acceptedAnswer": {"@type": "Answer", "text": "Not at all. Everyone wants photos for social media. I just ask that guests stay behind me during the key moments, like walking down the aisle and the vows, so nothing gets blocked."}}, {"@type": "Question", "name": "Can you help us plan the timings for the day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I'll help you plan the timeline so there's time for family groups and couple portraits without anyone feeling rushed."}}, {"@type": "Question", "name": "Do you shoot traditional engagement ceremonies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I photograph and film traditional engagements and engagement ceremonies, as well as engagement shoots before the wedding."}}]}</script>
 </head>
 <body>
-<header><div class="in-wrap"><a class="logo" href="/">DREAM BIG MEDIA</a><nav class="nav" aria-label="Main"><a href="/" class="hide-m">Home</a><a href="#gallery" class="hide-s">Gallery</a><a href="#prices">Prices</a><a href="/?enquire=Wedding">Contact</a></nav></div></header>
+<header><div class="in-wrap"><a class="logo" href="/">DREAM BIG MEDIA</a><nav class="nav" aria-label="Main"><a href="/" class="hide-m">Home</a><a href="#gallery" class="hide-s">Gallery</a><a href="#prices">Prices</a><a href="#enquire">Contact</a></nav></div></header>
 <main>
 <div class="hero">
 <img src="/assets/weddings/winter-wedding-nottingham.jpg" alt="Bride and groom on their winter wedding day in Nottingham" fetchpriority="high">
 <div class="hero-in">
 <span class="eb lt">The big day</span>
 <h1>Wedding and engagement photographer in Nottingham</h1>
-<div><a class="btn" href="/?enquire=Wedding">Check your date</a><a class="btn ghost" href="#gallery">See the gallery</a></div>
+<div><a class="btn" href="#enquire">Check your date</a><a class="btn ghost" href="#gallery">See the gallery</a></div>
 </div>
 </div>
 
@@ -121,6 +141,11 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
 <div class="rv"><h3>Where</h3><p>Based in Nottingham and covering the East Midlands, from church and registry office weddings to country house venues.</p></div>
 </div></div></section>
 
+<section class="center" id="film" style="padding-top:24px"><div class="in-wrap">
+<div class="rv"><span class="eb">Wedding films</span><h2>Watch a wedding film</h2></div>
+<div class="film rv"><button type="button" class="yt" id="ytBtn" aria-label="Play the wedding film"><img src="https://i.ytimg.com/vi/ECkAlT631o0/hqdefault.jpg" alt="Wedding film by Samuel, Nottingham wedding videographer" loading="lazy"><span class="pl"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2c3935"/></svg></span></button></div>
+</div></section>
+
 <section class="prices center" id="prices"><div class="in-wrap">
 <div class="rv"><span class="eb">Packages</span><h2>Wedding prices</h2></div>
 <div class="pks">
@@ -129,7 +154,7 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
 <div class="pk rv"><h3>Photo + video</h3><span class="amt">From £1,500</span><p>Everything in both packages with two shooters on the day. It's the best value if you want photos and a film.</p></div>
 </div>
 <p class="fine rv">Every wedding is different, so all packages can be tailored. A 50% deposit secures your date.</p>
-<div class="rv" style="margin-top:18px"><a class="btn dark" href="/?enquire=Wedding">Ask about your date</a></div>
+<div class="rv" style="margin-top:18px"><a class="btn dark" href="#enquire">Ask about your date</a></div>
 </div></section>
 
 <section><div class="in-wrap"><div class="story">
@@ -149,15 +174,33 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
 <div class="rv"><h3>Do you do wedding photos and video together?</h3><p>Yes. The photo + video package covers the whole day with two shooters, so you get a full gallery and a highlight film without booking two suppliers.</p></div>
 <div class="rv"><h3>When will we get our wedding photos?</h3><p>You get a sneak peek within a week. The full gallery and film follow after that, and I'll confirm the exact timing when we book your date.</p></div>
 <div class="rv"><h3>Do you cover weddings outside Nottingham?</h3><p>Yes. I cover weddings across Nottinghamshire, Derby, Leicester and the East Midlands, and travel further for the right couple. Travel is agreed with you up front.</p></div>
+<div class="rv"><h3>When should we book you?</h3><p>As early as you can. Weekend dates in spring and summer go quickly, so get in touch as soon as you have your date and venue.</p></div>
+<div class="rv"><h3>Do you mind if family and friends take photos?</h3><p>Not at all. Everyone wants photos for social media. I just ask that guests stay behind me during the key moments, like walking down the aisle and the vows, so nothing gets blocked.</p></div>
+<div class="rv"><h3>Can you help us plan the timings for the day?</h3><p>Yes. I'll help you plan the timeline so there's time for family groups and couple portraits without anyone feeling rushed.</p></div>
+<div class="rv"><h3>Do you shoot traditional engagement ceremonies?</h3><p>Yes. I photograph and film traditional engagements and engagement ceremonies, as well as engagement shoots before the wedding.</p></div>
 </div>
 </div></section>
 
-<section class="cta"><div class="in-wrap rv">
-<span class="eb lt">Getting married?</span>
-<h2>Tell me your date and venue</h2>
-<p>Send me your date and venue and I'll come back with availability and a quote, usually within 24 hours.</p>
-<a class="btn" href="/?enquire=Wedding">Send an enquiry</a>
-</div></section>
+<section class="enq" id="enquire"><div class="in-wrap"><div class="enq-grid">
+<div class="side rv"><span class="eb lt">Getting married?</span>
+<h2>Check your date</h2>
+<p>Tell me your date and venue and I'll come back with availability and a quote, usually within 24 hours.</p>
+<p>Photography from £800, video from £900, or both from £1,500.</p>
+<p>Rather message? Call or WhatsApp <a href="tel:+447497568399" style="color:#ecd9bb">07497 568399</a>.</p></div>
+<form class="form rv" id="wedForm" novalidate>
+<div><label for="wName">Your names *</label><input id="wName" autocomplete="name" required placeholder="e.g. Ama and Kwame"></div>
+<div><label for="wEmail">Email *</label><input id="wEmail" type="email" autocomplete="email" required></div>
+<div><label for="wPhone">Phone</label><input id="wPhone" type="tel" autocomplete="tel"></div>
+<div><label for="wDate">Wedding date</label><input id="wDate" type="date"></div>
+<div><label for="wVenue">Venue or area</label><input id="wVenue" placeholder="e.g. Colwick Hall, Nottingham"></div>
+<div><label for="wWant">What would you like? *</label><select id="wWant" required><option value="">Choose one</option><option>Photography</option><option>Videography</option><option>Photo + video</option><option>Engagement shoot or ceremony</option><option>Not sure yet</option></select></div>
+<div class="full"><label for="wMsg">Tell me about your day *</label><textarea id="wMsg" rows="4" required placeholder="Guest numbers, the ceremony, anything you have in mind"></textarea></div>
+<div class="full"><label for="wSrc">How did you find me?</label><select id="wSrc"><option value="">Choose one</option><option>Google</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Friend or family</option><option>Wedding fair or supplier</option><option>Other</option></select></div>
+<input type="text" id="wWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="full"><button type="submit" class="btn" id="wSend">Send enquiry</button></div>
+<div class="full fstat" id="wStat" role="status" aria-live="polite"></div>
+</form>
+</div></div></section>
 <div class="other">Also: <a href="/events/">Event photography</a> <a href="/portraits-fashion/">Portrait and fashion shoots</a></div>
 </main>
 <footer><div class="in-wrap">Dream Big Media · Nottingham, UK · <a href="tel:+447497568399">07497 568399</a> · <a href="/">dreambigmedia.co.uk</a></div></footer>
@@ -197,7 +240,36 @@ footer{background:#1f2926;color:#b9c4bf;font-size:14px;padding:26px 0;text-align
       im.onload=function(){im.classList.add('in');if(io)io.observe(b);else b.classList.add('sh');};im.onerror=function(){b.remove()};
       b.appendChild(im);b.onclick=function(){open(i)};b.style.transitionDelay=(i%3)*90+'ms';wall.appendChild(b);
     });
-  }).catch(function(){note.innerHTML='The gallery didn\'t load. <a href="/?enquire=Wedding">Message me</a> and I\'ll send you examples.';});
+  }).catch(function(){note.innerHTML='The gallery didn\'t load. <a href="#enquire">Message me</a> and I\'ll send you examples.';});
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('ytBtn');
+  if(b)b.addEventListener('click',function(){b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/ECkAlT631o0?autoplay=1&rel=0" title="Wedding film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';b.style.cursor='default';try{gtag('event','play_wedding_film');}catch(e){}});
+  var f=document.getElementById('wedForm');if(!f)return;
+  var st=document.getElementById('wStat'),btn=document.getElementById('wSend'),started=false;
+  function v(id){return(document.getElementById(id).value||'').trim();}
+  f.addEventListener('focusin',function(){if(!started){started=true;try{gtag('event','form_start',{form_name:'wedding_enquiry'});}catch(e){}}});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var name=v('wName'),email=v('wEmail'),want=v('wWant'),msg=v('wMsg');
+    if(!name||!email||!want||!msg){st.textContent='Please fill in the fields marked *.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent='Please check your email address.';return;}
+    btn.disabled=true;st.textContent='Sending…';
+    var full='Looking for: '+want+(v('wPhone')?'\nPhone: '+v('wPhone'):'')+'\n\n'+msg;
+    try{
+      var r=await fetch('https://dktuxcqjrvpzhtcvhjvl.supabase.co/functions/v1/gallery',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_v06XMnd_nvUi-tzA_eviug_M4KEobnk'},body:JSON.stringify({action:'contact',name:name,email:email,shootType:'Wedding',date:v('wDate'),location:v('wVenue'),budget:'',source:v('wSrc'),message:full,website:v('wWeb')})});
+      var j=await r.json().catch(function(){return{}});
+      if(r.status===429)throw new Error('too_many');
+      if(!r.ok||!j.ok)throw new Error('fail');
+      st.textContent='Thank you '+name.split(' ')[0]+'. Your enquiry is in and I\'ll be in touch soon.';
+      try{gtag('event','generate_lead',{shoot_type:'Wedding',package:want,currency:'GBP',has_date:v('wDate')?'yes':'no'});}catch(e){}
+      f.reset();
+    }catch(err){
+      st.innerHTML=err.message==='too_many'?'You\'ve sent a few already. Please wait a little, or call 07497 568399.':'Something went wrong sending that. Please call or WhatsApp <a href="tel:+447497568399" style="color:#ecd9bb">07497 568399</a>.';
+    }finally{btn.disabled=false;}
+  });
 })();
 </script>
 </body>
