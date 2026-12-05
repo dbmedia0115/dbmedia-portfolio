@@ -13,7 +13,7 @@
     { q: 'How does payment work?', a: 'A 50% deposit secures your date and is non-refundable, though you can reschedule for free if you give 48 hours notice or more. The remaining balance is due at the end of the session.' },
     { q: 'Can I get the raw, unedited footage?', a: 'Raw footage is available on request. For video projects, raw handover is priced at 2x the hourly shoot rate, since it involves additional file preparation.' },
     { q: 'How do I book?', a: 'Send an enquiry with your date and what you have in mind. I will confirm availability and send a quote, and a 50% deposit locks in your date.' },
-    { q: 'What kind of work do you take on?', a: 'Events, portraits, and fashion/editorial shoots are my main focus. If you have something a bit different in mind, reach out and we can talk through it.' }
+    { q: 'What kind of work do you take on?', a: 'Weddings, events, portraits, and fashion/editorial shoots are my main focus. If you have something a bit different in mind, reach out and we can talk through it.' }
   ];
 
   function el(id) { return document.getElementById(id); }
@@ -167,7 +167,7 @@
     }
 
     function renderCounts() {
-      var counts = { all: state.shoots.length, events: 0, portraits: 0, fashion: 0, studio: 0 };
+      var counts = { all: state.shoots.length, events: 0, portraits: 0, fashion: 0, studio: 0, weddings: 0 };
       state.shoots.forEach(function (s) { if (counts[s.category] !== undefined) counts[s.category]++; });
       Object.keys(counts).forEach(function (key) {
         var node = el(cfg.els.countPrefix + key);
@@ -1532,7 +1532,7 @@
     });
   });
 
-  var PKG_TYPES = { 'monthly': 'Monthly content', 'portraits': 'Portrait / fashion shoot', 'event': 'Event', 'content': 'Content day (photo + video)', 'youtube': 'YouTube video' };
+  var PKG_TYPES = { 'wedding': 'Wedding', 'monthly': 'Monthly content', 'portraits': 'Portrait / fashion shoot', 'event': 'Event', 'content': 'Content day (photo + video)', 'youtube': 'YouTube video' };
   el('dbmPricesSection').addEventListener('click', function (e) {
     if (this.classList.contains('editing')) return;
     var card = e.target.closest('.dbm-pkg-card');
