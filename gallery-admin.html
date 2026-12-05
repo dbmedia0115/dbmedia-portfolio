@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Client Galleries — Admin | Dream Big Media</title>
+<title>Client Galleries Admin | Dream Big Media</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&family=Cormorant+Garamond:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,600&family=Great+Vibes&family=Cormorant+Garamond:wght@600&family=Cinzel:wght@600&family=Montserrat:wght@300&family=Bebas+Neue&family=Special+Elite&family=Caveat:wght@700&family=Allura&display=swap');
@@ -140,7 +140,7 @@
       <h2>New gallery</h2>
       <form id="newForm">
         <div class="grid2">
-          <div><label>Gallery title</label><input type="text" id="nTitle" placeholder="e.g. Ama &amp; Kofi — Wedding" required maxlength="120"></div>
+          <div><label>Gallery title</label><input type="text" id="nTitle" placeholder="e.g. Ama &amp; Kofi, Wedding" required maxlength="120"></div>
           <div><label>Client name</label><input type="text" id="nClient" placeholder="e.g. Ama" maxlength="120"></div>
           <div><label>Client email (they log in with this)</label><input type="email" id="nEmail" placeholder="client@email.com" maxlength="200" required></div>
           <div><label>Private notes (only you see these)</label><input type="text" id="nNotes" maxlength="500"></div>
@@ -183,7 +183,7 @@
         </div>
       </div>
       <div id="inviteBox" class="notice hidden">
-        <div class="small muted">PIN for this invite (only shown now — sending a new invite makes a new PIN):</div>
+        <div class="small muted">PIN for this invite (only shown now, and sending a new invite makes a new PIN):</div>
         <div class="pinbox" id="pinShow"></div>
         <textarea id="inviteText" rows="9" style="margin-top:8px"></textarea>
         <div class="row" style="margin-top:8px"><button class="btn" id="copyInvite">Copy email text</button><a class="btn" id="mailInvite">Open in email app</a></div>
@@ -306,7 +306,7 @@
   function show(id, on) { $(id).classList.toggle('hidden', !on); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
-  function fmtDate(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'; }
+  function fmtDate(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
   function fmtSize(b) { if (!b) return ''; var u = ['B', 'KB', 'MB', 'GB']; var i = 0; while (b >= 1024 && i < 3) { b /= 1024; i++; } return b.toFixed(i ? 1 : 0) + ' ' + u[i]; }
   function cleanPart(s) { return String(s).replace(/[\\\/\u0000-\u001f]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 120) || 'file'; }
   function baseName(n) { return n.replace(/\.[^.]+$/, ''); }
@@ -472,7 +472,7 @@
       return;
     }
     if (!items.length) { toast('Upload some files first.'); return; }
-    if (current.pin_required !== false && !current.pin_hash) toast('Tip: use “Copy invite + new PIN” next — the gallery has no PIN yet.');
+    if (current.pin_required !== false && !current.pin_hash) toast('Tip: use “Copy invite + new PIN” next. The gallery has no PIN yet.');
     if (await patchGallery({ status: 'live' })) { toast('Live. Expires ' + fmtDate(current.expires_at) + '.'); if (zipNeedsUpdate()) buildZip(); }
   });
   $('dlToggle').addEventListener('change', function () { patchGallery({ allow_downloads: this.checked }); });
@@ -527,7 +527,7 @@
     var subject = 'Your photos are ready';
     $('mailInvite').href = 'mailto:' + encodeURIComponent(current.client_email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     show('inviteBox', true);
-    try { await navigator.clipboard.writeText(text); toast(pin ? 'Invite copied. PIN ' + pin : 'Invite copied.'); } catch (e) { toast(pin ? 'PIN ' + pin + ' — copy the text below.' : 'Copy the text below.'); }
+    try { await navigator.clipboard.writeText(text); toast(pin ? 'Invite copied. PIN ' + pin : 'Invite copied.'); } catch (e) { toast(pin ? 'PIN ' + pin + '. Copy the text below.' : 'Copy the text below.'); }
   });
   $('copyInvite').addEventListener('click', async function () { await navigator.clipboard.writeText($('inviteText').value); toast('Copied.'); });
 
@@ -861,8 +861,8 @@
       var isZip = /\.zip$/.test(lower) || file.type === 'application/zip';
       var isVideo = !isZip && (/^video\//.test(file.type) || /\.(mp4|mov|m4v)$/.test(lower));
       var isPhoto = !isZip && !isVideo && /^image\/(jpeg|png|webp)$/.test(file.type);
-      if (!isZip && !isVideo && !isPhoto) { logLine('Skipped ' + name + ' (unsupported type — HEIC/RAW need converting to JPG)'); failed++; return; }
-      if (file.size > 4.5 * 1024 * 1024 * 1024) { logLine('Skipped ' + name + ' — over 4.5 GB, use rclone'); failed++; return; }
+      if (!isZip && !isVideo && !isPhoto) { logLine('Skipped ' + name + ' (unsupported type: HEIC/RAW need converting to JPG)'); failed++; return; }
+      if (file.size > 4.5 * 1024 * 1024 * 1024) { logLine('Skipped ' + name + ' (over 4.5 GB, use rclone)'); failed++; return; }
       try {
         var row = { gallery_id: gid, set_name: set, file_name: name, size_bytes: file.size, sort: maxSort + idx + 1 };
         var uploads = [];
@@ -909,7 +909,7 @@
     for (var b = 0; b < big.length; b++) await one(big[b], files.indexOf(big[b]));
 
     btn.disabled = false; $('fileInput').value = '';
-    logLine('Finished: ' + done + ' uploaded' + (failed ? ', ' + failed + ' failed — choose them again to retry' : '') + '.');
+    logLine('Finished: ' + done + ' uploaded' + (failed ? ', ' + failed + ' failed (choose them again to retry)' : '') + '.');
     toast('Upload finished.');
     await loadItems();
     if (done && zipNeedsUpdate()) { logLine('Making the Download-all ZIP so clients can get everything in one tap…'); buildZip(); }
@@ -970,7 +970,7 @@
       var body = 'Hi ' + x.client_name.split(' ')[0] + ',\n\nThanks for your print request (ref ' + x.ref + ').\n\n' +
         (x.items || []).map(function (i) { return i.qty + ' x ' + i.size + ' ' + i.product + ' (' + i.fileName + ')'; }).join('\n') +
         '\n\nTotal: £\n\nI’ll send a proof before printing. You can pay by bank transfer or card.\n\nThanks,\nSamuel\nDream Big Media';
-      var mail = 'mailto:' + encodeURIComponent(x.client_email) + '?subject=' + encodeURIComponent('Your print quote (' + x.ref + ') — Dream Big Media') + '&body=' + encodeURIComponent(body);
+      var mail = 'mailto:' + encodeURIComponent(x.client_email) + '?subject=' + encodeURIComponent('Your print quote (' + x.ref + ') from Dream Big Media') + '&body=' + encodeURIComponent(body);
       return '<div class="inbox-item" data-id="' + x.id + '">' +
         '<div class="row" style="justify-content:space-between"><strong>' + esc(x.ref) + ' · ' + esc(x.client_name) + '</strong><span class="small muted">' + when(x.created_at) + '</span></div>' +
         '<div class="small muted" style="margin:3px 0 8px">' + esc(x.gallery_title || 'Deleted gallery') + ' · <a href="mailto:' + esc(x.client_email) + '">' + esc(x.client_email) + '</a>' + (x.phone ? ' · ' + esc(x.phone) : '') + '</div>' +

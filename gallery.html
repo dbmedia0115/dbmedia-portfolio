@@ -658,7 +658,7 @@
     favs[id] = on; if (!on) delete favs[id];
     syncHearts(id);
     var d = await call({ action: 'favourite', token: data.token, itemId: id, email: email, on: on });
-    if (d.error) { toast(d.error === 'session_ended' ? 'Your session ended — refresh the page.' : 'Couldn’t save that heart. Try again.'); if (on) delete favs[id]; else favs[id] = true; syncHearts(id); return; }
+    if (d.error) { toast(d.error === 'session_ended' ? 'Your session ended. Refresh the page.' : 'Couldn’t save that heart. Try again.'); if (on) delete favs[id]; else favs[id] = true; syncHearts(id); return; }
     favs = {}; d.itemIds.forEach(function (x) { favs[x] = true; });
     if (showFavsOnly && !on) render(true);
   }
@@ -716,7 +716,7 @@
     progUi('Downloading', 'Getting ' + esc(info.name) + ' ready…');
     var d = await call({ action: 'download', token: data.token, itemId: itemId });
     if (d.error === 'email_required') { dlClose(); data.registered = false; needEmail(function () { download(itemId); }); return; }
-    if (d.error) { dlClose(); toast(d.error === 'session_ended' ? 'Your session ended — refresh the page to carry on.' : d.error === 'downloads_off' ? 'Downloads are turned off for this gallery.' : 'Download failed. Please try again.'); return; }
+    if (d.error) { dlClose(); toast(d.error === 'session_ended' ? 'Your session ended. Refresh the page to carry on.' : d.error === 'downloads_off' ? 'Downloads are turned off for this gallery.' : 'Download failed. Please try again.'); return; }
     var label = 'Downloading ' + info.name;
     var zipTip = /\.zip$/i.test(info.name) && IS_PHONE ? '<p class="small" style="margin-top:8px">To put them in Photos: open the <b>Files</b> app › <b>Downloads</b> and tap the ZIP to unzip it. Open the folder, tap <b>Select › Select All</b>, then <b>Share › Save Images</b>. On Android, open <b>Files › Downloads</b> and tap the ZIP to extract it.</p>' : '';
     try {
@@ -779,7 +779,7 @@
   async function links(ids) {
     var d = await call({ action: 'download_many', token: data.token, itemIds: ids });
     if (d.error === 'email_required') { data.registered = false; needEmail(function () { toast('Thanks! Tap Download again.'); }); return null; }
-    if (d.error) { toast(d.error === 'session_ended' ? 'Your session ended — refresh the page to carry on.' : d.error === 'downloads_off' ? 'Downloads are turned off for this gallery.' : 'Download failed. Please try again.'); return null; }
+    if (d.error) { toast(d.error === 'session_ended' ? 'Your session ended. Refresh the page to carry on.' : d.error === 'downloads_off' ? 'Downloads are turned off for this gallery.' : 'Download failed. Please try again.'); return null; }
     return d.files;
   }
 
@@ -1024,7 +1024,7 @@
     async function prepare() {
       var batch = batches[b], from = startAt + 1, to = startAt + batch.length;
       var many = batches.length > 1;
-      progUi(many ? 'Saving group ' + (b + 1) + ' of ' + batches.length : 'Save to your phone', many ? 'Your phone saves photos in groups of up to 10. Getting photos ' + from + '–' + to + ' of ' + small.length + '…' : 'Getting your files…');
+      progUi(many ? 'Saving group ' + (b + 1) + ' of ' + batches.length : 'Save to your phone', many ? 'Your phone saves photos in groups of up to 10. Getting photos ' + from + ' to ' + to + ' of ' + small.length + '…' : 'Getting your files…');
       var got = [], base = 0, total = batch.reduce(function (a, f) { return a + (f.size || 0); }, 0);
       for (var k = 0; k < batch.length && !dlCancel; k++) {
         var f = batch[k], n = startAt + k + 1;
@@ -1039,7 +1039,7 @@
       var last = b === batches.length - 1;
       var savedBefore = startAt, pctAll = Math.round(startAt / small.length * 100);
       dlShow(many ? 'Group ' + (b + 1) + ' of ' + batches.length + ' ready' : 'Ready to save',
-        '<p>' + (many ? 'Photos <b>' + from + '–' + to + '</b> of ' + small.length + ' are ready. ' : got.length + ' file' + (got.length === 1 ? ' is' : 's are') + ' ready. ') + 'Tap Save, then choose <b>Save Images</b> or <b>Save Video</b>.' + (last ? '' : ' The next group starts straight after.') + '</p>' +
+        '<p>' + (many ? 'Photos <b>' + from + ' to ' + to + '</b> of ' + small.length + ' are ready. ' : got.length + ' file' + (got.length === 1 ? ' is' : 's are') + ' ready. ') + 'Tap Save, then choose <b>Save Images</b> or <b>Save Video</b>.' + (last ? '' : ' The next group starts straight after.') + '</p>' +
         (many ? '<div class="prog"><div style="width:' + pctAll + '%"></div></div><p class="small" style="color:var(--muted)">' + savedBefore + ' of ' + small.length + ' saved so far · ' + (last ? 'this is the last group' : (batches.length - b - 1) + ' more group' + (batches.length - b - 1 === 1 ? '' : 's') + ' after this') + '</p>' : '') +
         '<div class="row"><button class="btn primary" id="dlShare">Save ' + (got.length === 1 ? 'to phone' : 'these ' + got.length) + '</button><button class="btn" data-close>Cancel</button></div>' +
         '<p class="small" style="margin-top:10px"><a href="#" id="dlPlain">Download as files instead</a></p>');
@@ -1241,7 +1241,7 @@
           items: rows.map(function (r) { return { itemId: r.it.id, product: r.product, size: r.size, qty: r.qty }; }) });
         if (d.error) { this.disabled = false; $('prMsg').textContent = d.error === 'session_ended' ? 'Your session ended. Refresh the page to carry on.' : 'Couldn’t send that. Please try again.'; return; }
         if (!email) { email = em.toLowerCase(); storeLocal('dbm_gallery_email', email); }
-        var lines = d.items.map(function (x) { return x.qty + ' × ' + x.size + ' ' + x.product + ' — ' + x.fileName + (x.set ? ' (' + x.set + ')' : ''); }).join('\n');
+        var lines = d.items.map(function (x) { return x.qty + ' × ' + x.size + ' ' + x.product + ': ' + x.fileName + (x.set ? ' (' + x.set + ')' : ''); }).join('\n');
         try { gtag('event', 'print_request', { items: d.items.length }); } catch (e) {}
         dlShow('Request sent', '<p>Thanks ' + esc(name.split(' ')[0]) + '! Your reference is <b>' + esc(d.ref) + '</b>. I’ll email you a quote and a proof before anything is printed.</p><div class="row"><button class="btn primary" data-close>Done</button></div>' + NUDGE);
       });

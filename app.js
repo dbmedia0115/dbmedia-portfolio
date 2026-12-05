@@ -1,4 +1,4 @@
-// Dream Big Media portfolio — Supabase-backed version
+// Dream Big Media portfolio: Supabase-backed version
 // Photos and videos both use the same generic gallery controller below,
 // configured with their own tables/elements. Site settings, testimonials,
 // contact form, and section navigation are handled separately.
@@ -107,7 +107,7 @@
   }
 
   // ===================================================================
-  // Generic gallery controller — used once for photos, once for videos
+  // Generic gallery controller, used once for photos and once for videos
   // ===================================================================
   function createGalleryController(cfg) {
     var state = {
@@ -184,7 +184,7 @@
       if (cfg.mediaType === 'video') {
         return '<video class="dbm-media" src="' + item.url + '" ' + (extraAttrs || '') + ' muted playsinline preload="metadata"></video>';
       }
-      return '<img class="dbm-media" src="' + (item.small || item.url) + '" data-full="' + item.url + '" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" alt="Dream Big Media — ' + cfg.sectionName + ' photography in Nottingham" loading="lazy" decoding="async" ' + (extraAttrs || '') + '>';
+      return '<img class="dbm-media" src="' + (item.small || item.url) + '" data-full="' + item.url + '" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}" alt="Dream Big Media ' + cfg.sectionName + ' photography in Nottingham" loading="lazy" decoding="async" ' + (extraAttrs || '') + '>';
     }
 
     // Weddings & engagements live in their own band under the main gallery
@@ -266,7 +266,7 @@
 
         var mediaEl = card.querySelector('.dbm-media');
         if (cfg.mediaType !== 'video') {
-          mediaEl.setAttribute('alt', 'Dream Big Media — ' + tagLabel + ' ' + shoot.category + ' shoot in Nottingham');
+          mediaEl.setAttribute('alt', 'Dream Big Media ' + tagLabel + ' ' + shoot.category + ' shoot in Nottingham');
         }
         // v2: fade/blur-up once the image is ready, stop the shimmer
         var markLoaded = function () { mediaEl.classList.add('loaded'); card.classList.add('loaded'); };
@@ -695,7 +695,7 @@
         var opt = document.createElement('option');
         opt.value = s.id;
         var label = (s.name && s.name.trim()) ? s.name : s.category;
-        opt.textContent = label + ' — ' + s.items.length + ' item(s)';
+        opt.textContent = label + ' (' + s.items.length + ' item(s))';
         select.appendChild(opt);
       });
       if (currentVal) select.value = currentVal;
@@ -718,7 +718,7 @@
       var hasFiles = fileInput.files && fileInput.files.length;
 
       if (linkVal && !linkRef) {
-        status.textContent = 'That does not look like a YouTube or Vimeo link — check it and try again.';
+        status.textContent = 'That does not look like a YouTube or Vimeo link. Check it and try again.';
         return;
       }
       if (!linkRef && !hasFiles) {
@@ -748,7 +748,7 @@
         }
 
         if (linkRef) {
-          // External YouTube / Vimeo video — stored as a link, no file upload.
+          // External YouTube / Vimeo video, stored as a link with no file upload.
           var embedPayload = { storage_path: embedRefToStorage(linkRef), display_order: baseOrder };
           embedPayload[cfg.itemShootFk] = shootId;
           var { data: embedRow, error: embedErr } = await supabase

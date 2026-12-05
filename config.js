@@ -1,5 +1,5 @@
 // Supabase connection settings.
-// The "publishable" key below is SAFE to be public — it's designed to be
+// The "publishable" key below is SAFE to be public. It's designed to be
 // visible in website code. Never put your service_role key here.
 
 const SUPABASE_URL = 'https://dktuxcqjrvpzhtcvhjvl.supabase.co';
