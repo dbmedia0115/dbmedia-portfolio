@@ -1171,8 +1171,9 @@
     // Real size (not a visual-only scale) so the header grows with the logo and its bottom line stays below it.
     var mark = el('dbmLogoMark'), text = el('dbmLogoText');
     var small = window.innerWidth < 700;
-    var base = small ? 34 : 40;
-    var markPx = Math.round(base * (small ? Math.min(logoScale, 1.6) : logoScale));
+    // New logo (DREAM / BIG / MEDIA around the DB mark) needs more room than the old mark-only icon.
+    var base = small ? 70 : 92;
+    var markPx = Math.round(base * Math.max(0.6, Math.min(logoScale, small ? 1.2 : 1.3)));
     // Older saved title offsets were set to clear the visually-scaled logo; the logo now takes real space, so remove that.
     titleX = titleX - Math.max(0, Math.round(40 * logoScale) - 40);
     if (small) { titleScale = Math.min(titleScale, 1.3); titleX = Math.min(titleX, 8); }
