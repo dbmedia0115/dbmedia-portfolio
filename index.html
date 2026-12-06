@@ -132,44 +132,72 @@
   .dbm-logo-text .t-big { color: var(--accent); font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 1.45em; display: inline-block; transform: rotate(-6deg) translateY(2px); margin: 0 .08em; }
   @media (max-width: 699px) { .dbm-logo-mark { width: 70px; height: 70px; } .dbm-logo-text { font-size: 13px; } }
 
-  .dbm-nav { display: flex; gap: 22px; }
-  .dbm-nav button {
-    background: none; border: none; cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink);
-    padding: 6px 2px;
-    border-bottom: 2px solid transparent;
+  /* Menu: every item (button or link) shares one style so they all sit on the same line.
+     Page links on the left, Client login + Contact grouped on the right. */
+  .dbm-nav { display: flex; align-items: center; gap: 26px; }
+  .dbm-nav-main, .dbm-nav-actions { display: flex; align-items: center; gap: 20px; }
+  .dbm-nav-actions { padding-left: 24px; border-left: 1.5px solid var(--line, #d9d6cc); gap: 16px; }
+  .dbm-nav button, .dbm-nav a.dbm-nav-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    box-sizing: border-box; margin: 0;
+    background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; line-height: 1;
+    letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    color: var(--ink); text-decoration: none;
+    padding: 8px 2px 6px;
   }
-  .dbm-nav button:hover, .dbm-nav button.active {
-    border-bottom-color: var(--accent);
-    color: var(--accent);
-  }
-  .dbm-nav a.dbm-nav-link {
-    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
-    text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent;
-    text-align: center;
-  }
+  .dbm-nav button:hover, .dbm-nav button.active,
   .dbm-nav a.dbm-nav-link:hover { border-bottom-color: var(--accent); color: var(--accent); }
+  .dbm-nav a.dbm-nav-login { font-size: 12px; color: var(--muted); }
+  .dbm-nav a.dbm-nav-login svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .dbm-nav button.dbm-nav-cta {
+    background: var(--accent); color: #fff; border: 2px solid var(--accent);
+    padding: 10px 18px; border-radius: 999px;
+  }
+  .dbm-nav button.dbm-nav-cta:hover, .dbm-nav button.dbm-nav-cta.active {
+    background: var(--ink); border-color: var(--ink); color: #fff;
+  }
 
   .dbm-burger { display: none; background: none; border: none; cursor: pointer; }
+  /* Mid-size screens: tighten the menu, then hand over to the burger before it can overflow */
+  @media (max-width: 1240px) {
+    .dbm-nav { gap: 18px; }
+    .dbm-nav-main { gap: 14px; }
+    .dbm-nav-actions { gap: 12px; padding-left: 16px; }
+    .dbm-nav button, .dbm-nav a.dbm-nav-link { font-size: 12px; letter-spacing: 0.03em; }
+    .dbm-nav button.dbm-nav-cta { padding: 9px 14px; }
+  }
+  @media (max-width: 1120px) {
+    .dbm-nav:not(.mobile-open) { display: none; }
+    .dbm-burger { display: block; }
+  }
 
   .dbm-nav.mobile-open {
     display: flex !important;
     flex-direction: column;
-    position: fixed;
-    top: 64px;
+    align-items: stretch;
+    position: absolute;
+    top: calc(100% + 8px);
     right: 16px;
     left: 16px;
     background: var(--paper);
     border: 2px solid var(--ink);
     padding: 16px 20px;
-    gap: 16px;
+    gap: 14px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
     z-index: 90;
   }
+  .dbm-nav.mobile-open .dbm-nav-main, .dbm-nav.mobile-open .dbm-nav-actions {
+    flex-direction: column; align-items: flex-start; gap: 12px;
+  }
+  .dbm-nav.mobile-open .dbm-nav-actions {
+    border-left: none; padding-left: 0; padding-top: 14px;
+    border-top: 1.5px solid var(--line, #d9d6cc); align-items: stretch;
+  }
+  .dbm-nav.mobile-open button.dbm-nav-cta { justify-content: center; }
+  @media (min-width: 721px) { .dbm-nav.mobile-open { left: auto; width: 300px; } }
 
   .dbm-hero {
     padding: 64px 24px 48px;
@@ -993,7 +1021,10 @@
   /* Services */
   .dbm-services { padding: 56px 24px 48px; }
   .dbm-services .dbm-section-title { margin-bottom: 24px; }
-  .dbm-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1200px; }
+  .dbm-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1240px; }
+  @media (max-width: 1180px) { .dbm-services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .dbm-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .dbm-services-grid { grid-template-columns: 1fr; } }
   .dbm-service { border: 1.5px solid var(--ink); padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; font-family: 'Inter', sans-serif; color: var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
   .dbm-service:hover, .dbm-service:focus-visible { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink); }
   .dbm-service-num { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
@@ -1090,16 +1121,20 @@
       <div class="dbm-logo-mark" id="dbmLogoMark"><img src="/assets/logo/dream-big-media-logo.svg" alt="Dream Big Media logo"></div>
       <div class="dbm-logo-text" id="dbmLogoText"><span class="t-w"><span class="t-dream">DREAM</span> <span class="t-big">BIG</span> MEDIA</span></div>
     </div>
-    <nav class="dbm-nav">
-      <button data-section="work" data-nav-key="nav_label_work" class="active">Work</button>
-      <button data-section="videos" data-nav-key="nav_label_videos">Videos</button>
-      <a class="dbm-nav-link" href="/weddings/">Weddings</a>
-      <button data-section="reviews" data-nav-key="nav_label_reviews">Reviews</button>
-      <button data-section="faq" data-nav-key="nav_label_faq">FAQ</button>
-      <button data-section="prices" data-nav-key="nav_label_prices">Prices</button>
-      <a class="dbm-nav-link" href="/blog">Blog</a>
-      <button data-section="contact" data-nav-key="nav_label_contact">Contact</button>
-      <a class="dbm-nav-link" href="/client/">Client login</a>
+    <nav class="dbm-nav" aria-label="Main">
+      <div class="dbm-nav-main">
+        <button data-section="work" data-nav-key="nav_label_work" class="active">Work</button>
+        <button data-section="videos" data-nav-key="nav_label_videos">Videos</button>
+        <a class="dbm-nav-link" href="/weddings/">Weddings</a>
+        <button data-section="prices" data-nav-key="nav_label_prices">Prices</button>
+        <button data-section="reviews" data-nav-key="nav_label_reviews">Reviews</button>
+        <button data-section="faq" data-nav-key="nav_label_faq">FAQ</button>
+        <a class="dbm-nav-link" href="/blog">Blog</a>
+      </div>
+      <div class="dbm-nav-actions">
+        <a class="dbm-nav-link dbm-nav-login" href="/client/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Client login</a>
+        <button class="dbm-nav-cta" data-section="contact" data-nav-key="nav_label_contact">Contact</button>
+      </div>
     </nav>
     <button class="dbm-burger" id="dbmBurger" aria-label="Menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1152,6 +1187,12 @@
           <p>Wedding and engagement photography and film, from getting ready to the first dance. Photo, video or both.</p>
           <span class="dbm-service-link">From &pound;800 &rarr;</span>
         </button>
+        <button class="dbm-service dbm-reveal" data-go-type="YouTube video">
+          <span class="dbm-service-num">05</span>
+          <h3>YouTube videos</h3>
+          <p>Vlogs, podcasts, fitness and talking-head videos. Filmed and edited, or send me your footage to edit.</p>
+          <span class="dbm-service-link">From &pound;120 &rarr;</span>
+        </button>
       </div>
       <p class="dbm-service-more dbm-reveal">More about: <a href="/weddings/">Weddings</a> · <a href="/events/">Events</a> · <a href="/portraits-fashion/">Portraits &amp; fashion</a> · <a href="/brand-content/">Brand content</a> · <a href="/youtube-videos/">YouTube videos</a></p>
     </section>
@@ -1181,7 +1222,7 @@
         <div>
           <div class="dbm-kicker dbm-reveal">Weddings &amp; engagements</div>
           <h2 class="dbm-section-title dbm-display dbm-reveal" id="dbmWedTitle">Your day, photographed and filmed properly</h2>
-          <p class="dbm-wed-sub dbm-reveal">Weddings and engagement shoots across Nottingham and the East Midlands. Photography from &pound;800, video from &pound;900.</p>
+          <p class="dbm-wed-sub dbm-reveal">Weddings and engagement shoots across Nottingham and the East Midlands. Photography from &pound;800, video from &pound;900, or both from &pound;1,500.</p>
         </div>
         <a class="dbm-btn dbm-wed-cta dbm-reveal" href="/weddings/">See all wedding photos &rarr;</a>
       </div>
@@ -1414,10 +1455,10 @@ Most of my time goes into the edit. Colour, pacing, the small details. That's wh
             <label for="dbmContactBudget">Budget</label>
             <select id="dbmContactBudget">
               <option value="">Not sure yet</option>
-              <option>Under &pound;150</option>
-              <option>&pound;150 to &pound;350</option>
-              <option>&pound;350 to &pound;650</option>
-              <option>&pound;650+</option>
+              <option>Under &pound;250</option>
+              <option>&pound;250 to &pound;500</option>
+              <option>&pound;500 to &pound;1,000</option>
+              <option>&pound;1,000+</option>
             </select>
           </div>
         </div>
