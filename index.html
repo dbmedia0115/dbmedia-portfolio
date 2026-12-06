@@ -160,18 +160,17 @@
   }
 
   .dbm-burger { display: none; background: none; border: none; cursor: pointer; }
-  /* Mid-size screens: tighten the menu, then hand over to the burger before it can overflow */
-  @media (max-width: 1240px) {
-    .dbm-nav { gap: 18px; }
-    .dbm-nav-main { gap: 14px; }
-    .dbm-nav-actions { gap: 12px; padding-left: 16px; }
-    .dbm-nav button, .dbm-nav a.dbm-nav-link { font-size: 12px; letter-spacing: 0.03em; }
-    .dbm-nav button.dbm-nav-cta { padding: 9px 14px; }
-  }
-  @media (max-width: 1120px) {
-    .dbm-nav:not(.mobile-open) { display: none; }
-    .dbm-burger { display: block; }
-  }
+  /* The header checks what fits (title size is adjustable in admin) and steps down:
+     full menu -> tighter menu (Client login becomes a lock icon) -> burger. */
+  .dbm-header.nav-tight .dbm-nav { gap: 16px; }
+  .dbm-header.nav-tight .dbm-nav-main { gap: 14px; }
+  .dbm-header.nav-tight .dbm-nav-actions { gap: 10px; padding-left: 14px; }
+  .dbm-header.nav-tight .dbm-nav button, .dbm-header.nav-tight .dbm-nav a.dbm-nav-link { font-size: 12px; letter-spacing: 0.03em; }
+  .dbm-header.nav-tight .dbm-nav button.dbm-nav-cta { padding: 9px 14px; }
+  .dbm-header.nav-tight .dbm-nav:not(.mobile-open) .dbm-nav-login-text { display: none; }
+  .dbm-header.nav-tight .dbm-nav:not(.mobile-open) a.dbm-nav-login svg { width: 16px; height: 16px; }
+  .dbm-header.nav-burger .dbm-nav:not(.mobile-open) { display: none; }
+  .dbm-header.nav-burger .dbm-burger { display: block; }
 
   .dbm-nav.mobile-open {
     display: flex !important;
@@ -1132,7 +1131,7 @@
         <a class="dbm-nav-link" href="/blog">Blog</a>
       </div>
       <div class="dbm-nav-actions">
-        <a class="dbm-nav-link dbm-nav-login" href="/client/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Client login</a>
+        <a class="dbm-nav-link dbm-nav-login" href="/client/" title="Client login" aria-label="Client login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="dbm-nav-login-text">Client login</span></a>
         <button class="dbm-nav-cta" data-section="contact" data-nav-key="nav_label_contact">Contact</button>
       </div>
     </nav>
@@ -1140,6 +1139,25 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </header>
+  <script>
+  (function () {
+    var h = document.querySelector('.dbm-header');
+    if (!h) return;
+    function over() { return h.scrollWidth > h.clientWidth + 1; }
+    function fit() {
+      h.classList.remove('nav-tight', 'nav-burger');
+      if (window.innerWidth <= 720) return;
+      if (over()) h.classList.add('nav-tight');
+      if (over()) h.classList.add('nav-burger');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById('dbmLogoHome'));
+    window.dbmFitNav = fit;
+  })();
+  </script>
 
   <div class="dbm-sprocket"></div>
 
