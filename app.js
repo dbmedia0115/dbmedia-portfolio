@@ -8,7 +8,7 @@
 
   var FAQS = [
     { q: 'How far in advance should I book?', a: 'For events and weddings, 2-4 weeks ahead is ideal so we can lock in your date. For portrait or fashion shoots, a few days notice usually works, but earlier is always better, especially for weekends.' },
-    { q: 'What happens after the shoot?', a: 'Portraits come back in 3 to 4 days. Events get a few sneak peeks within 48 hours and the full gallery within 2 weeks. Video takes around 7 days. You will get a private online gallery to view and download your edited files. Next-day rush delivery is available for an extra fee.' },
+    { q: 'What happens after the shoot?', a: 'Portraits come back in 3 to 4 days. Events get a few sneak peeks within 48 hours and the full gallery within 2 weeks. Weddings get a sneak peek within a week and the full gallery within 3 weeks. Video takes around 7 days. You will get a private online gallery to view and download your edited files. Next-day rush delivery is available for an extra fee.' },
     { q: 'Do you travel outside Nottingham?', a: 'Yes, anywhere in the Midlands and beyond. The first 15 miles from Nottingham are included, then travel is 55p per mile, there and back. It is always shown in your quote, so there are no surprises.' },
     { q: 'Can we add extra time on the day?', a: 'Yes. Extra hours are £120 each for events, and £100 each for weddings after 8 hours.' },
     { q: 'Can my guests get the photos?', a: 'Yes. Your private online gallery can be shared with your guests so they can download their favourites.' },
