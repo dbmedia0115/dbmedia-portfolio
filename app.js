@@ -8,8 +8,11 @@
 
   var FAQS = [
     { q: 'How far in advance should I book?', a: 'For events and weddings, 2-4 weeks ahead is ideal so we can lock in your date. For portrait or fashion shoots, a few days notice usually works, but earlier is always better, especially for weekends.' },
-    { q: 'What happens after the shoot?', a: 'Standard delivery is 3-4 days for photo, 7 days for video. You will get a private online gallery to view and download your edited files. Next-day rush delivery is available for an extra fee.' },
-    { q: 'Do you travel outside Nottingham?', a: 'Yes. Prices may change depending on distance and travel time required, this is always discussed and agreed with you beforehand, so there are no surprises.' },
+    { q: 'What happens after the shoot?', a: 'Portraits come back in 3 to 4 days. Events get a few sneak peeks within 48 hours and the full gallery within 2 weeks. Video takes around 7 days. You will get a private online gallery to view and download your edited files. Next-day rush delivery is available for an extra fee.' },
+    { q: 'Do you travel outside Nottingham?', a: 'Yes, anywhere in the Midlands and beyond. The first 15 miles from Nottingham are included, then travel is 55p per mile, there and back. It is always shown in your quote, so there are no surprises.' },
+    { q: 'Can we add extra time on the day?', a: 'Yes. Extra hours are £120 each for events, and £100 each for weddings after 8 hours.' },
+    { q: 'Can my guests get the photos?', a: 'Yes. Your private online gallery can be shared with your guests so they can download their favourites.' },
+    { q: 'Do you offer any discounts?', a: 'Yes. You get 10% off your next booking, plus an extra 5% off when you refer a friend.' },
     { q: 'How does payment work?', a: 'A 50% deposit secures your date and is non-refundable, though you can reschedule for free if you give 48 hours notice or more. The remaining balance is due at the end of the session.' },
     { q: 'Can I get the raw, unedited footage?', a: 'Raw footage is available on request. For video projects, raw handover is priced at 2x the hourly shoot rate, since it involves additional file preparation.' },
     { q: 'How do I book?', a: 'Send an enquiry with your date and what you have in mind. I will confirm availability and send a quote, and a 50% deposit locks in your date.' },
