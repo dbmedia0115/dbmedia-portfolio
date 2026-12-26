@@ -78,8 +78,10 @@ function head({ title, description, url, image, type, jsonLd }) {
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var q=location.search,s=localStorage;if(/[?&]notrack=1/.test(q))s.setItem('dbm_notrack','1');if(/[?&]notrack=0/.test(q))s.removeItem('dbm_notrack');if(s.getItem('dbm_notrack')==='1')window['ga-disable-G-LH663L66SJ']=true;}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH663L66SJ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LH663L66SJ');</script>
+<script>document.addEventListener('click',function(e){try{var a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-net'))return;var p={service_page:'blog',link_text:(a.textContent.trim()||'image').slice(0,90),link_url:a.href},n='internal_click';if(a.classList.contains('bp-zoom'))n='view_blog_photo';else if(a.href.indexOf('enquire=')>-1)n='enquiry_click';else if(a.hostname.indexOf('instagram.com')>-1)n='instagram_click';else if(a.hostname!==location.hostname)n='outbound_click';gtag('event',n,p);}catch(x){}},true);</script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\' + 'u003c')}</script>` : ''}
 <style>${CSS}</style>
 </head>
