@@ -27,8 +27,8 @@
 
   function inline(text) {
     var out = esc(text);
-    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, url) {
-      var ext = url.indexOf('dreambigmedia.co.uk') === -1;
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g, function (m, label, url) {
+      var ext = url.charAt(0) !== '/' && url.indexOf('dreambigmedia.co.uk') === -1;
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + label + '</a>';
     });
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -101,7 +101,7 @@
 
   function excerptOf(post) {
     if (post.excerpt) return post.excerpt;
-    var plain = String(post.body || '').replace(/^\s*[-*]\s+/gm, '').replace(/\[photo\s+\d+\]/gi, '').replace(/[#*\[\]]|\(https?:[^)]+\)/g, '').replace(/\s+/g, ' ').trim();
+    var plain = String(post.body || '').replace(/^\s*[-*]\s+/gm, '').replace(/\[photo\s+\d+\]/gi, '').replace(/[#*\[\]]|\((?:https?:|\/)[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
     return plain.length > 180 ? plain.slice(0, 177).replace(/\s+\S*$/, '') + '…' : plain;
   }
 

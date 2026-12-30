@@ -1668,6 +1668,14 @@
     } catch (e) { return file; }
   }
 
+  // Links like /#contact or /#reviews open that section.
+  function openFromHash() {
+    var name = location.hash.slice(1);
+    if (name === 'prices' && siteSettings.prices_hidden === '1' && !isAdmin) return;
+    if (['videos', 'prices', 'reviews', 'faq', 'contact'].indexOf(name) !== -1) dbmShowSection(name);
+  }
+  window.addEventListener('hashchange', openFromHash);
+
   // ---------- Boot ----------
   (async function init() {
     var readyFallback = setTimeout(function () { document.body.classList.add('dbm-ready'); }, 500);
@@ -1678,6 +1686,7 @@
     try {
       var enq = new URLSearchParams(location.search).get('enquire');
       if (enq !== null) startEnquiry(enq);
+      else openFromHash();
     } catch (e) {}
     await loadTestimonials();
     await photoGallery.loadShoots();
