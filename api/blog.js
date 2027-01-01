@@ -84,6 +84,7 @@ function head({ title, description, url, image, type, jsonLd }) {
 <script>document.addEventListener('click',function(e){try{var a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-net'))return;var p={service_page:'blog',link_text:(a.textContent.trim()||'image').slice(0,90),link_url:a.href},n='internal_click';if(a.classList.contains('bp-zoom'))n='view_blog_photo';else if(a.href.indexOf('enquire=')>-1)n='enquiry_click';else if(a.hostname.indexOf('instagram.com')>-1)n='instagram_click';else if(a.hostname!==location.hostname)n='outbound_click';gtag('event',n,p);}catch(x){}},true);</script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\' + 'u003c')}</script>` : ''}
 <style>${CSS}</style>
+<link rel="stylesheet" href="/assets/redesign/redesign.css">
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="Dream Big Media home"><img src="/assets/logo/dream-big-media-logo.svg" alt="Dream Big Media" width="87" height="92"></a><nav class="nav"><a href="/">Work</a><a class="on" href="/blog">Blog</a><a href="/?enquire=Event">Contact</a></nav></div></header>`;
