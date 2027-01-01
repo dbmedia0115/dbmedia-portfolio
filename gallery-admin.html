@@ -234,6 +234,7 @@
         <div><label class="h">Thumbnail size</label><div class="seg" id="dzThumb"><button data-v="regular">Regular</button><button data-v="large">Large</button></div></div>
         <div><label class="h">Grid spacing</label><div class="seg" id="dzSpace"><button data-v="regular">Regular</button><button data-v="large">Large</button></div></div>
         <div><label class="h">Menu</label><div class="seg" id="dzNav"><button data-v="text">Icons &amp; text</button><button data-v="icons">Icons only</button></div></div>
+        <div><label class="h">Graphics (stickers)</label><div class="seg" id="dzGfx"><button data-v="auto" title="On, except for weddings">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div></div>
         <div><label class="h" for="dzDate">Event date (shown on the cover)</label><input type="date" id="dzDate"></div>
       </div>
       <label class="chk" style="display:flex;gap:8px;align-items:center;margin-top:14px;text-transform:none;font-weight:500;font-size:13px;letter-spacing:0"><input type="checkbox" id="dzShow" style="width:auto"> Slideshow button for clients</label>
@@ -380,7 +381,7 @@
   });
 
   // ---------- gallery design (Pixieset-style) ----------
-  var DZ_DEFAULTS = { cover: 'center', type: 'serif', theme: 'white', grid: 'vertical', thumb: 'regular', space: 'regular', nav: 'text', date: '', slideshow: true };
+  var DZ_DEFAULTS = { cover: 'center', type: 'serif', theme: 'white', grid: 'vertical', thumb: 'regular', space: 'regular', nav: 'text', date: '', slideshow: true, graphics: 'auto' };
   var DZ_COVERS = [
     ['center', 'Center', '<i class="p" style="inset:0"></i><i class="t"></i><i class="t2"></i>'],
     ['frame', 'Frame', '<i class="p" style="inset:0"></i><i style="inset:5px;border:1px solid #fff"></i><i class="t"></i><i class="t2"></i>'],
@@ -397,14 +398,14 @@
   $('dzTheme').innerHTML = DZ_THEMES.map(function (c) { return '<button type="button" data-v="' + c[0] + '" title="' + c[1] + '"><span style="background:' + c[2] + ';--sw2:' + c[3] + '"></span>' + c[1] + '</button>'; }).join('');
   function dzSaved() { return Object.assign({}, DZ_DEFAULTS, (current && current.design) || {}); }
   function dzRender() {
-    [['dzCover', 'cover'], ['dzTheme', 'theme'], ['dzType', 'type'], ['dzGrid', 'grid'], ['dzThumb', 'thumb'], ['dzSpace', 'space'], ['dzNav', 'nav']].forEach(function (p) {
+    [['dzCover', 'cover'], ['dzTheme', 'theme'], ['dzType', 'type'], ['dzGrid', 'grid'], ['dzThumb', 'thumb'], ['dzSpace', 'space'], ['dzNav', 'nav'], ['dzGfx', 'graphics']].forEach(function (p) {
       Array.prototype.forEach.call($(p[0]).querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.v === dz[p[1]]); });
     });
     $('dzDate').value = dz.date || '';
     $('dzShow').checked = dz.slideshow !== false;
     $('dzSave').disabled = JSON.stringify(dz) === JSON.stringify(dzSaved());
   }
-  [['dzCover', 'cover'], ['dzTheme', 'theme'], ['dzType', 'type'], ['dzGrid', 'grid'], ['dzThumb', 'thumb'], ['dzSpace', 'space'], ['dzNav', 'nav']].forEach(function (p) {
+  [['dzCover', 'cover'], ['dzTheme', 'theme'], ['dzType', 'type'], ['dzGrid', 'grid'], ['dzThumb', 'thumb'], ['dzSpace', 'space'], ['dzNav', 'nav'], ['dzGfx', 'graphics']].forEach(function (p) {
     $(p[0]).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dz[p[1]] = b.dataset.v; dzRender(); });
   });
   $('dzDate').addEventListener('change', function () { dz.date = this.value; dzRender(); });

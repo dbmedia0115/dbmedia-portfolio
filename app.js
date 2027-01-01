@@ -1372,6 +1372,14 @@
       testimonialsCache.slice(0, 3).forEach(function (t) { teaserList.appendChild(buildTestimonialCard(t)); });
     }
 
+    // One real review above the prices: the first that talks about price or value.
+    var priceBox = el('dbmPriceReview');
+    if (priceBox) {
+      priceBox.innerHTML = '';
+      var pick = testimonialsCache.find(function (t) { return /price|value|afford/i.test(t.quote || ''); }) || testimonialsCache[0];
+      if (pick) priceBox.appendChild(buildTestimonialCard(pick));
+    }
+
     var fullList = el('dbmReviewsList');
     if (fullList) {
       fullList.innerHTML = '';
@@ -1606,11 +1614,9 @@
     setTimeout(function () { el('dbmContactName').focus({ preventScroll: true }); }, 500);
   }
 
-  document.querySelectorAll('.dbm-service').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (siteSettings.prices_hidden === '1' && !isAdmin) startEnquiry(btn.getAttribute('data-go-type'));
-      else dbmShowSection('prices');
-    });
+  // Service cards are plain links to their own pages (Jan 2027); this only counts the clicks.
+  document.querySelectorAll('.dbm-service').forEach(function (a) {
+    a.addEventListener('click', function () { dbmTrack('service_click', { service: a.getAttribute('data-go-type') }); });
   });
 
   var PKG_TYPES = { 'wedding': 'Wedding', 'monthly': 'Monthly content', 'portraits': 'Portrait / fashion shoot', 'event': 'Event', 'content': 'Content day (photo + video)', 'youtube': 'YouTube video' };

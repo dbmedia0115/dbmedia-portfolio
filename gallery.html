@@ -296,13 +296,32 @@
     footer { padding:50px 16px; }
     .love h2 { font-size:28px; }
   }
+/* Dream Big graphics. On when <body> has class "gfx"; off for weddings (see wantGfx). */
+.gx{display:none}body.gfx .gx{display:block}body.gfx .ng{display:none!important}
+:root{--holes:repeating-linear-gradient(90deg,transparent 0 9px,#f5f5f0 9px 29px,transparent 29px 38px)}
+.vf{position:absolute;inset:22px;z-index:2;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/34px 3px,linear-gradient(#fff,#fff) 0 0/3px 34px,linear-gradient(#fff,#fff) 100% 0/34px 3px,linear-gradient(#fff,#fff) 100% 0/3px 34px,linear-gradient(#fff,#fff) 0 100%/34px 3px,linear-gradient(#fff,#fff) 0 100%/3px 34px,linear-gradient(#fff,#fff) 100% 100%/34px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 34px;background-repeat:no-repeat}
+.vf::before{content:"REC";position:absolute;right:16px;top:14px;color:#fff;font:700 17px 'Inter',sans-serif;padding-left:22px;background:radial-gradient(circle,#ff1f1f 0 7px,transparent 7.5px) 0 50%/16px 16px no-repeat}
+.lg{display:block;height:92px;width:auto;margin:0 auto}body.gfx #gate>a.gx{position:absolute!important;top:34px;left:50%;transform:translateX(-50%)}body.gfx #gate.has-cover{justify-content:flex-end;padding-bottom:64px}body.gfx #gateBg::after{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.1) 35%,rgba(0,0,0,.82) 72%)}body.gfx #gate h1{font:400 clamp(30px,8vw,54px)/1 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+body.gfx #gate:not(.has-cover) .vf,body.gfx #gate:not(.has-cover)>a.gx{display:none}body.gfx #gate:not(.has-cover) .brand.ng{display:inline!important}
+.cv-brand.g{top:30px}.cv-brand .lg{height:84px}
+.sp{height:15px;background:var(--holes) #0a0a0a}
+body.gfx .love{position:relative;margin:70px 0 0;background:var(--holes) 0 15px/100% 15px no-repeat,var(--holes) 0 calc(100% - 15px)/100% 15px no-repeat,#0a0a0a;color:#f5f5f0;padding:78px 24px 84px;max-width:none}
+body.gfx .love .card{border:0;padding:0;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 64px;align-items:center;text-align:left}
+body.gfx .love .card>img{width:100%;rotate:-5deg;grid-row:1/span 3}
+body.gfx .love h2,body.gfx[data-type] .love h2{font:400 clamp(40px,6vw,78px)/.95 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+body.gfx .love p{color:#f5f5f0;font-size:17px;margin:0}body.gfx .love .acts{justify-content:flex-start;margin:4px 0 0}
+body.gfx .love .btn{border-color:#f5f5f0;color:#f5f5f0;letter-spacing:0;text-transform:none;font:600 16px 'Inter',sans-serif;padding:15px 24px}body.gfx .love .btn.primary{background:#8c1d18;border-color:#8c1d18}
+.social .cam{width:150px;margin:0 auto 18px;rotate:-4deg}body.gfx .social .ig{display:none}
+@media(max-width:700px){body.gfx .love .card{grid-template-columns:1fr;text-align:center}body.gfx .love .card>img{width:210px;margin:0 auto;grid-row:auto}body.gfx .love p{margin:0 auto}body.gfx .love .acts{justify-content:center}.vf{inset:14px}}
+body.gfx[data-cover=split] .hero .gx,body.gfx[data-cover=album] .hero .gx,body.gfx[data-cover=none] .hero .gx,body.gfx[data-cover=frame] .hero .vf,body.gfx[data-cover=border] .hero .vf{display:none}body.gfx[data-cover=split] .hero .brand.ng,body.gfx[data-cover=album] .hero .brand.ng,body.gfx[data-cover=none] .hero .brand.ng{display:block!important}
 </style>
 </head>
 <body>
 
 <div id="gate">
   <div id="gateBg" class="hidden"></div>
-  <a class="brand" href="/">Dream Big Media</a>
+  <div class="vf gx"></div><a class="gx" href="/"><img class="lg" src="/assets/logo/dream-big-media-logo-light.svg" alt="Dream Big Media"></a>
+  <a class="brand ng" href="/">Dream Big Media</a>
   <div class="box">
     <img id="gateCover" class="hidden" alt="">
     <h1 id="gateTitle">Your gallery</h1>
@@ -320,10 +339,12 @@
   <header class="hero" id="hero" data-cover="center">
     <div class="cv-img" id="cvImg"></div>
     <div class="cv-frame"></div>
-    <a class="brand cv-brand" href="/">Dream Big Media</a>
+    <div class="vf gx"></div><a class="brand cv-brand g gx" href="/"><img class="lg" src="/assets/logo/dream-big-media-logo-light.svg" alt="Dream Big Media"></a>
+    <a class="brand cv-brand ng" href="/">Dream Big Media</a>
     <div class="inner"><h1 id="gTitle"></h1><p id="gSub"></p><button class="cv-go" id="cvGo" type="button">View gallery</button></div>
     <span class="cv-scroll" aria-hidden="true"></span>
   </header>
+  <div class="sp gx"></div>
   <nav class="bar" id="bar"><div class="inner">
     <div class="bar-id"><div class="bar-title" id="barTitle"></div><div class="bar-sub">Dream Big Media</div></div>
     <div class="tabs" id="tabs"></div>
@@ -337,12 +358,12 @@
   </div></nav>
   <div class="note" id="note"></div>
   <div id="sets"></div>
-  <section class="love hidden" id="love"><div class="card">
-    <h2>Loved your photos?</h2><p>Get your favourites printed, or leave a quick review. It really helps a small business.</p>
+  <section class="love hidden" id="love"><div class="card"><img class="gx" src="/assets/deco/clapper.webp" alt="">
+    <h2 class="gx">That&rsquo;s a wrap</h2><h2 class="ng">Loved your photos?</h2><p>Get your favourites printed, or leave a quick review. It really helps a small business.</p>
     <div class="acts"><button class="btn primary" id="printBtn">Order prints</button><button class="btn" id="reviewBtn">Leave a review</button></div>
   </div></section>
   <section class="social" id="social">
-    <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
+    <img class="cam gx" src="/assets/deco/flash.webp" alt=""><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg>
     <div class="handle">@dbmedia.1</div>
     <h2>Let&rsquo;s stay connected</h2>
     <p>Thank you for letting us capture these moments for you. Follow the page for more of our work, and when you post your photos, tag <strong>@dbmedia.1</strong>. We genuinely love seeing where they end up.</p>
@@ -400,13 +421,20 @@
   var KEY = 'dbm_gallery_' + slug;
   var picked = {}, selecting = false, currentSet = 0;
   // Design chosen per gallery in the admin (Pixieset-style options). Missing values fall back to these.
-  var DESIGN_DEFAULTS = { cover: 'center', type: 'serif', theme: 'white', grid: 'vertical', thumb: 'regular', space: 'regular', nav: 'text', date: '', slideshow: true };
+  var DESIGN_DEFAULTS = { cover: 'center', type: 'serif', theme: 'white', grid: 'vertical', thumb: 'regular', space: 'regular', nav: 'text', date: '', slideshow: true, graphics: 'auto' };
   var design = DESIGN_DEFAULTS;
+  // Stickers and film-strip graphics: 'on', 'off' or 'auto' (auto = off when the title looks like a wedding).
+  function wantGfx(title, mode) {
+    if (mode === 'on') return true;
+    if (mode === 'off') return false;
+    return !/wedding|engag|bride|groom|nikah|walima|mehndi|proposal|ceremony|reception|marri|anniversary|\bmrs?\b|&|\band\b|\+/i.test(title || '');
+  }
   function applyDesign() {
     design = Object.assign({}, DESIGN_DEFAULTS, (data && data.design) || {});
     var b = document.body.dataset;
     b.theme = design.theme; b.type = design.type; b.nav = design.nav; b.thumb = design.thumb; b.space = design.space;
     $('hero').dataset.cover = design.cover;
+    b.cover = data.cover ? design.cover : 'none'; document.body.classList.toggle('gfx', wantGfx(data.title, design.graphics));
     $('slideBtn').classList.toggle('hidden', !design.slideshow);
   }
   var data = null, flat = [], favs = {}, email = '', showFavsOnly = false, lbIndex = -1, pendingFav = null, refreshTimer = null;
@@ -448,7 +476,7 @@
     // Show the gallery's name and cover photo above the PIN box (no other photos until the PIN is right).
     var coverInfo = call({ action: 'cover', slug: slug }).then(function (c) {
       if (c.error) return c;
-      if (c.title) $('gateTitle').textContent = c.title;
+      if (c.title) { $('gateTitle').textContent = c.title; document.body.classList.toggle('gfx', wantGfx(c.title, 'auto')); }
       if (c.cover) { $('gateBg').style.backgroundImage = 'url("' + c.cover + '")'; $('gateBg').style.backgroundPosition = c.focus || 'center'; $('gateBg').classList.remove('hidden'); $('gate').classList.add('has-cover'); }
       return c;
     }).catch(function () { return { error: 'offline' }; });

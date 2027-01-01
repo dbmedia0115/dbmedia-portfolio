@@ -1026,6 +1026,7 @@
   @media (max-width: 480px) { .dbm-services-grid { grid-template-columns: 1fr; } }
   .dbm-service { border: 1.5px solid var(--ink); padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; font-family: 'Inter', sans-serif; color: var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
   .dbm-service:hover, .dbm-service:focus-visible { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink); }
+  a.dbm-service { text-decoration: none; }
   .dbm-service-num { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
   .dbm-service h3 { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; font-size: 20px; font-weight: 400; }
   .dbm-service p { color: var(--muted); font-size: 14.5px; line-height: 1.55; flex: 1; }
@@ -1204,38 +1205,38 @@
       <div class="dbm-kicker dbm-reveal">What I shoot</div>
       <h2 class="dbm-section-title dbm-display dbm-reveal">Photography &amp; video in Nottingham</h2>
       <div class="dbm-services-grid">
-        <button class="dbm-service dbm-reveal" data-go-type="Event">
+        <a class="dbm-service dbm-reveal" href="/events/" data-go-type="Event">
           <span class="dbm-service-num">01</span>
           <h3>Events</h3>
           <p>Birthdays, launches, parties and celebrations. Full gallery, plus a highlight video on longer bookings.</p>
           <span class="dbm-service-link">From &pound;240 &rarr;</span>
-        </button>
-        <button class="dbm-service dbm-reveal" data-go-type="Portrait / fashion shoot">
+        </a>
+        <a class="dbm-service dbm-reveal" href="/portraits-fashion/" data-go-type="Portrait / fashion shoot">
           <span class="dbm-service-num">02</span>
           <h3>Portraits &amp; fashion</h3>
           <p>Personal shoots, editorial looks and lookbooks. Planned around you, edited to feel cinematic.</p>
           <span class="dbm-service-link">From &pound;120 &rarr;</span>
-        </button>
-        <button class="dbm-service dbm-reveal" data-go-type="Monthly content">
+        </a>
+        <a class="dbm-service dbm-reveal" href="/brand-content/" data-go-type="Monthly content">
           <span class="dbm-service-num">03</span>
           <h3>Brand content</h3>
           <p>Content days and monthly packages for businesses and creators. Photos and short-form clips ready to post.</p>
           <span class="dbm-service-link">From &pound;350/month &rarr;</span>
-        </button>
-        <button class="dbm-service dbm-reveal" data-go-type="Wedding">
+        </a>
+        <a class="dbm-service dbm-reveal" href="/weddings/" data-go-type="Wedding">
           <span class="dbm-service-num">04</span>
           <h3>Weddings &amp; engagements</h3>
           <p>Wedding and engagement photography and film, from getting ready to the first dance. Photo, video or both.</p>
           <span class="dbm-service-link">From &pound;500 &rarr;</span>
-        </button>
-        <button class="dbm-service dbm-reveal" data-go-type="YouTube video">
+        </a>
+        <a class="dbm-service dbm-reveal" href="/youtube-videos/" data-go-type="YouTube video">
           <span class="dbm-service-num">05</span>
           <h3>YouTube videos</h3>
           <p>Vlogs, podcasts, fitness and talking-head videos. Filmed and edited, or send me your footage to edit.</p>
           <span class="dbm-service-link">From &pound;120 &rarr;</span>
-        </button>
+        </a>
       </div>
-      <p class="dbm-service-more dbm-reveal">More about: <a href="/weddings/">Weddings</a> · <a href="/events/">Events</a> · <a href="/portraits-fashion/">Portraits &amp; fashion</a> · <a href="/brand-content/">Brand content</a> · <a href="/youtube-videos/">YouTube videos</a></p>
+      <p class="dbm-service-more dbm-reveal">More about: <a href="/weddings/">Weddings</a> · <a href="/events/">Events</a> · <a href="/portraits-fashion/">Portraits &amp; fashion</a> · <a href="/brand-content/">Brand content</a> · <a href="/youtube-videos/">YouTube videos</a> · <a href="/boxing-sports/">Boxing &amp; sports</a></p>
     </section>
     <div class="dbm-deco-row" aria-hidden="true"><img class="dk-controls dbm-deco d3" src="/assets/deco/controls.webp" alt="" width="300" style="width:300px;left:calc(100vw - 420px);top:28px;rotate:-3deg;" loading="lazy" decoding="async"></div>
     <h2 class="dbm-work-title dbm-display dbm-reveal">Recent work</h2>
@@ -1306,6 +1307,7 @@
       #dbmPricesSection .dbm-pkg-name{margin:0 0 2px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
       #dbmPricesSection .dbm-pkg-price{font-size:30px;font-weight:800;color:var(--accent);margin-bottom:10px;line-height:1.1;}
       #dbmPricesSection .dbm-pkg-desc{margin:0;color:var(--ink);font-size:14px;line-height:1.55;}
+      .dbm-price-review:empty{display:none}.dbm-price-review{max-width:1000px;margin:26px auto 8px;background:#0a0a0a;color:#f5f5f0;padding:26px 28px}.dbm-price-review .dbm-testimonial-card{border:0;padding:0;margin:0;background:none;color:inherit;box-shadow:none}.dbm-price-review .dbm-testimonial-quote,.dbm-price-review .dbm-testimonial-name{color:inherit}
       #dbmPricesSection .dbm-pkg-heading{margin:38px 0 4px;font-size:20px;letter-spacing:0.5px;text-transform:uppercase;}
       #dbmPricesSection .dbm-pkg-rule{height:2px;background:var(--accent);width:44px;margin-bottom:16px;}
       #dbmPricesSection .dbm-pkg-row{display:flex;flex-wrap:wrap;gap:18px;}
@@ -1323,6 +1325,8 @@
     </div>
 
     <p style="text-align:center;color:var(--muted);max-width:640px;margin:0 auto 8px;"><span data-price-key="intro">Simple prices, no surprises. Not sure what you need? Send me a message and I will put together a quote within 24 hours. 50% deposit secures your date.</span></p>
+
+    <div id="dbmPriceReview" class="dbm-price-review"></div>
 
     <div style="max-width:1000px;margin:0 auto;">
 
@@ -1819,6 +1823,6 @@ Most of my time goes into the edit. Colour, pacing, the small details. That's wh
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.min.js" integrity="sha384-rONULF7BcIpU+mBrW9/e9DhAVbCUwcewd5ivsb4/z3qqi1anKKkZ+KZpFRHHM3pG" crossorigin="anonymous"></script>
   <script src="config.js"></script>
 <script>(function(){var s=document.getElementById('dbmStrip');if(!s)return;var b=s.nextElementSibling.querySelectorAll('button');function u(){b[0].disabled=s.scrollLeft<8;b[1].disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-8}function g(d){s.scrollBy({left:d*s.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}b[0].onclick=function(){g(-1)};b[1].onclick=function(){g(1)};s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
-  <script src="app.js?v=20261230reviews"></script>
+  <script src="app.js?v=20270101"></script>
 </body>
 </html>
