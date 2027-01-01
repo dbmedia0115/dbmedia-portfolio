@@ -307,3 +307,9 @@ body:has(.in-wrap) .hero{overflow:clip}
     main.wrap .card,main.wrap .long h2,main.wrap .long h3,main.wrap .cta h2,main.wrap .posts .pc,body #dbmPricesSection .dbm-pkg-card{animation:rdRise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   }
 }
+
+/* 404 and privacy pages */
+main.wrap .other{margin-bottom:28px}
+main.wrap .other a{display:inline-block;padding:6px 0}
+main.wrap:last-of-type{padding-bottom:56px}
+main.wrap>p,main.wrap>ul{max-width:50rem}
