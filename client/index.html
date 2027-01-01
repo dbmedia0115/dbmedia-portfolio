@@ -27,14 +27,28 @@
   .btn.alt { background:#fff; color:var(--ink); border-color:var(--ink); margin-top:10px; }
   .hidden { display:none !important; }
   .small { margin-top:18px; font-size:12px; color:var(--muted); text-align:center; }
+:root{--holes:repeating-linear-gradient(90deg,transparent 0 9px,#f5f5f0 9px 29px,transparent 29px 38px);--edge:clamp(18px,4vw,56px)}
+main{display:block;min-height:0;padding:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--edge)}.top img{display:block;height:84px;width:auto}.top a{font-weight:600;font-size:16px;text-decoration:none}
+.film{background:var(--holes) 0 15px/100% 15px no-repeat,var(--holes) 0 calc(100% - 15px)/100% 15px no-repeat,#0a0a0a;padding:45px 14px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}.film::-webkit-scrollbar{display:none}
+.film img{flex:0 0 clamp(130px,19vw,270px);width:clamp(130px,19vw,270px);aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;display:block}
+.lay{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,440px);gap:36px clamp(32px,7vw,110px);padding:clamp(36px,5vw,72px) var(--edge) 56px;align-items:center;max-width:1240px;margin:0 auto}
+.say h1{text-wrap:balance;font-size:clamp(42px,6.4vw,88px);line-height:.94;letter-spacing:-.02em;margin:0 0 18px}.say p{font-size:18px;color:var(--ink);max-width:30rem}
+.st{display:block;pointer-events:none}.st.cam{width:clamp(130px,17vw,230px);margin:26px 0 0;rotate:-5deg}
+.box{position:relative;max-width:none;margin:0;border:0;background:#0a0a0a;color:#f5f5f0;padding:38px 28px 32px}
+.box h2{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;letter-spacing:-.01em;margin-bottom:10px}.box p{color:#dcdad2;font-size:16px}.box label{text-transform:none;letter-spacing:0;font-size:16px}.box input{border:0;color:#0a0a0a;min-height:54px}#msg{color:#ffc64d;font-size:15px}.box .btn{min-height:56px;font-size:17px}.box .btn.alt{border:0}
+.rec{position:absolute;right:-10px;top:-26px;width:132px;rotate:4deg;background:#f5f5f0;padding:8px 10px}
+.how{background:#fff;padding:44px var(--edge)}.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1128px;margin:0 auto}.how li{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;font-size:17px;line-height:1.45}.how img{width:84px;height:72px;object-fit:contain}.how b{display:block;font-size:20px}
+.small{font-size:16px;padding:28px 18px 40px;margin:0;color:var(--ink)}
+@media(max-width:800px){.lay{grid-template-columns:1fr;padding-top:34px}.say{position:relative}.st.cam{position:absolute;right:-6px;bottom:-64px;width:112px;margin:0;z-index:2}.say p{padding-right:96px}.how ol{grid-template-columns:1fr;gap:20px}.film img{aspect-ratio:4/5}.top img{height:72px}.rec{right:auto;left:22px;top:-22px;width:112px}}
 </style>
 </head>
 <body>
 <main>
-  <a class="brand" href="/">Dream Big Media</a>
+  <div class="top"><a href="/"><img src="/assets/logo/dream-big-media-logo.svg" alt="Dream Big Media"></a><a href="/">Back to site</a></div><div class="film" aria-hidden="true"><img src="/assets/redesign/strip-1.webp" alt=""><img src="/assets/events/emmanuel-appiah-boxing-nottingham-01.sm.webp" alt=""><img src="/assets/weddings/wedding-photography-nottingham.jpg" alt=""><img src="/assets/events/comedy-nottingham-06.sm.webp" alt=""><img src="/assets/redesign/strip-4.webp" alt=""><img src="/assets/redesign/strip-2.webp" alt=""></div><div class="lay"><div class="say"><h1>Your photos are in</h1><p>Log in to see them, pick your favourites and download the lot.</p><img class="st cam" src="/assets/deco/flash.webp" alt=""></div><div>
 
-  <div class="box" id="loginBox">
-    <h1>Client login</h1>
+  <div class="box" id="loginBox"><img class="rec" src="/assets/deco/rec.webp" alt="">
+    <h2>Client login</h2>
     <p>Enter the email and PIN from your gallery invite to view and download your photos and films. No account needed.</p>
     <form id="form" novalidate>
       <label for="email">Your email</label>
@@ -47,12 +61,12 @@
   </div>
 
   <div class="box hidden" id="pickBox">
-    <h1>Your galleries</h1>
+    <h2>Your galleries</h2>
     <p>Choose the gallery you'd like to open.</p>
     <div id="pickList" style="margin-top:16px"></div>
   </div>
 
-  <p class="small">Lost your PIN or using a different email? <a href="/#contact">Contact Dream Big Media</a> and I'll resend your link.</p>
+  </div></div><section class="how"><ol><li><img src="/assets/deco/camera.webp" alt=""><span><b>Look</b>Open your gallery with your email and PIN.</span></li><li><img src="/assets/deco/clapper.webp" alt=""><span><b>Pick</b>Tap the heart on the ones you love.</span></li><li><img src="/assets/deco/wifi.webp" alt=""><span><b>Keep</b>Download them within 90 days and share them.</span></li></ol></section><p class="small">Lost your PIN or using a different email? <a href="/#contact">Contact Dream Big Media</a> and I'll resend your link.</p>
 </main>
 
 <script src="/config.js"></script>
